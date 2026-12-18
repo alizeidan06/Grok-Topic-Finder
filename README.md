@@ -4,13 +4,20 @@ A standalone, two-step AI workflow for finding viral topic ideas for Roblox **"I
 
 It stops at topics and storyline paths. It does **not** write full scripts.
 
+## How the workflow runs
+
+**By default, running the workflow executes Step 1 → Step 2 → Quick Vibe Debate automatically in a single response.** The assistant finds one opening concept, then moves straight into building 2–3 story paths for it and delivering the Quick Vibe Debate Verdict. It never pauses between Step 1 and Step 2 to ask for approval of the opening.
+
+- **Openings only (optional):** If you explicitly ask for just an opening (e.g., *"Give me an opening concept only"*), the assistant stops after the Step 1 Concept Card.
+- **Standalone steps (optional):** You can still run either step on its own. Ask for Step 1 alone to get only an opening, or bring your own opening and ask to *"develop storyline paths for this opening"* to run Step 2 directly.
+
 ## What it does
 
 **Step 1 — Roblox Topic Finder** ([skills/roblox-topic-finder/SKILL.md](skills/roblox-topic-finder/SKILL.md))
 Finds **one** striking opening concept. It draws an idea bucket at random, brainstorms 12–15 opening lines internally, filters them against the core rules, stress-tests the top 3, and returns a single **Concept Card**: the opening line, the catch, 3–5 "how life works here" glimpses, the hook shape, and story potential. No villain, twist, or plot is locked in.
 
 **Step 2 — Roblox Storyline Execution** ([skills/roblox-storyline-execution/SKILL.md](skills/roblox-storyline-execution/SKILL.md))
-Takes the opening the creator picked (or one they bring themselves) and builds **2–3 distinct story paths** on the 7-beat skeleton found in 19 viral Roblox Reels:
+Takes the opening from Step 1 (or one the creator brings themselves) and builds **2–3 distinct story paths** on the 7-beat skeleton found in 19 viral Roblox Reels:
 1. Hook + cost
 2. How life works here
 3. Named underdog hero + one loved one
@@ -29,12 +36,13 @@ Each path uses a different **two-vibe blend** (for example comedy → heartfelt,
    - Cursor: `.cursor/skills/`
    - Claude Code: `.claude/skills/`
    - Other agents: wherever your tool loads `SKILL.md` files.
-3. Ask for a topic, for example: *"Find me a Roblox topic idea."* Then, after you pick the opening: *"Develop storyline paths for this opening."*
+3. Ask for a topic, for example: *"Find me a Roblox topic idea."* In the same response, the assistant runs Step 1 (the opening Concept Card), then Step 2 (2–3 story paths), then the Quick Vibe Debate Verdict—no approval needed in between.
+4. Optional: say *"opening concept only"* to stop after Step 1, or bring your own opening and say *"Develop storyline paths for this opening."* to run Step 2 directly.
 
 ### In any chat LLM (ChatGPT, Claude, Grok, Gemini, etc.)
-1. Paste the contents of `skills/roblox-topic-finder/SKILL.md` into the chat, plus the reference files it points to (`data/taxonomy.md`, `data/viral-20-analysis.md`, and files in `data/topic-sources/`) if you want the model to use them.
-2. Ask: *"Run this skill and give me one opening concept."*
-3. Pick the opening, then paste `skills/roblox-storyline-execution/SKILL.md` and ask for 2–3 story paths with the vibe debate.
+1. Paste the contents of `skills/roblox-topic-finder/SKILL.md` and `skills/roblox-storyline-execution/SKILL.md` into the chat, plus the reference files they point to (`data/taxonomy.md`, `data/viral-20-analysis.md`, and files in `data/topic-sources/`) if you want the model to use them.
+2. Ask: *"Run the Grok Topic Finder workflow."* In one reply, the model gives you the opening Concept Card, the 2–3 story paths for it, and the Quick Vibe Debate Verdict.
+3. Optional: ask for *"an opening concept only"* to get just Step 1, or paste only the Step 2 skill with your own opening to run Step 2 on its own.
 
 ### The random bucket draw
 Step 1 picks its idea source at random so ideas don't all come from the same place:
