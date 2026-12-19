@@ -1,6 +1,6 @@
-# Viral Roblox Reels analysis: hooks, story beats and what they mean for topic finding
+# Viral Roblox Reels analysis: hooks and what they mean for topic finding
 
-An analysis of 20 viral Roblox "In this town / In this world" Instagram Reels (7M–25M views each), made 2026-12-17. It is the reference behind both skills in this repo: the hook shapes used by **Roblox Topic Finder** and the 7-beat skeleton used by **Roblox Storyline Execution**.
+An analysis of 20 viral Roblox "In this town / In this world" Instagram Reels (7M–25M views each), made 2026-12-17. It is the reference behind **Roblox Topic Finder** in this repo, especially the 4 viral hook shapes it uses to judge opening concepts.
 
 ## Coverage
 - **19 of 20 analyzed.** 17 were transcribed from the Instagram Reel itself. For #3 (one last visit) and #13 (gold/black pill), the Instagram Reel was restricted for logged-out viewing, so the same creator's YouTube Short of the same story was used.
@@ -8,7 +8,7 @@ An analysis of 20 viral Roblox "In this town / In this world" Instagram Reels (7
 - The transcripts are machine transcripts with music under the voice. The story beats are clear in all 19; the exact wording has some noise, and #19's ending is partly missing.
 
 ## Reel by reel (hook = first 1-2 lines, then the beats)
-| # | Views | Opening hook (first 1-2 lines) | Beats in order | Tone | Ending type |
+| # | Views | Opening hook (first 1-2 lines) | Story progression in order | Tone | Ending type |
 |---|---|---|---|---|---|
 | 1 | 25.6M | "Everybody is out partying, except me." | contrast hook > absurd training montage with running gags ("I wrapped my neighbor's cat. The cat is fine. The cat is warm.") + chant "huss huss" > setback (fails interview: can't cook, only wraps) > callback triumph (400 burgers in a minute while everyone parties) > callback line "by the way" | comedy, underdog | triumph + callback |
 | 2 | 16.1M | "In this town, the more you crack, the more money you make." (word with two meanings) | hook > stakes (number above each house dropping, houses that don't crack get destroyed) > newcomer hero misreads the rule (cracks walnuts, eggs: gag) > mentor neighbor > group effort > reveal (geodes under every house) | comedy, mystery | system explained |
@@ -94,16 +94,8 @@ In review rounds with the creator this project was built for, the reactions line
 - **Disliked ideas matched the anti-pattern.** Ideas built on a mild ban, a friendly official and a hidden giant view were rejected. No viral reel uses that frame. A mirror/vampire idea built on a mild ban scored only "decent", while a viral mirror detail (#3) works because it sits inside a huge, emotional premise.
 - **"The rules aren't crazy enough" is confirmed.** Viral premises are huge in scale (a snail chases a whole city, houses reach space, five million straws).
 
-## Biggest takeaway
-1. **Yes, there's a repeating structure.** It's a story skeleton, not separate genre sections:
-   **Hook (premise as fact) > Cost/catch > How-life-works montage (3–6 vivid or funny consequences, clues planted here) > Named underdog hero + one loved one > System breaks > Escalation with countable stakes > One-sentence reveal or flip (or a clever win) > Callback line / final image (or a Part-2 cliffhanger).**
-   Nearly all 19 follow it.
-2. **"Comedy section / sad section" isn't how these videos work.** Tone is a *lane* chosen per story:
-   - comedy-underdog
-   - emotional-flip
-   - horror-reveal
-   - series-cliffhanger
-
-   That lane colors every beat (the jokes sit in the montage, and the emotion sits in the loved-one tie). Storyline execution therefore picks a vibe lane (usually a two-vibe rollercoaster) and fills the skeleton, rather than stacking separate genre sections.
-3. **The twist family must rotate** (perspective flip, hidden reason, misjudged person, the danger is elsewhere, turn the rule around, meta, cliffhanger). That keeps stories from all going "the same way in a boring way".
-4. **Keep topic finding focused on striking openings, and run the skeleton as a separate storyline step** after the creator picks an opening. That step pitches 2–3 vibe paths per opening, using the skeleton above.
+## Biggest takeaway for opening concepts
+1. **The opening premise is the hook.** 18 of 19 viral reels state a huge, visual premise as plain fact in the first sentence, and none opens with a mild ban plus a reason given by an official.
+2. **Openings fall into a few hook shapes:** an impossible mechanic, a deadly or costly rule stated as fact, and "everyone does X, except me" (with sharp relatable contrasts like #1, #12 and #19 as a close relative). The Topic Finder checks every candidate against these 4 hook shapes.
+3. **The cost or catch lands right after the premise,** and the early stretch shows vivid everyday consequences of the rule, which is where most of the comedy lives.
+4. **Keep topic finding focused on striking openings.** A strong opening concept stands on its own and is judged separately from whatever follows it.

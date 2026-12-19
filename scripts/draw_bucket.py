@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Random idea-bucket draw for Roblox Topic Finder (Step 1 of Grok Topic Finder).
+"""Random idea-bucket draw for Roblox Topic Finder (Grok Topic Finder).
 
 Draws one idea bucket at random from Buckets 1-4. If Bucket 1 (anime world
 concepts) is drawn, or if --anime is passed, it also draws 3 random subcategory
