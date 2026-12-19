@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Random idea-bucket draw for Roblox Topic Finder (Grok Topic Finder).
 
-Draws one idea bucket at random from Buckets 1-4. If Bucket 1 (anime world
+Draws one idea bucket at random from Buckets 1-5. If Bucket 1 (anime world
 concepts) is drawn, or if --anime is passed, it also draws 3 random subcategory
 codes from data/taxonomy.md and prints each code, name and one-line definition.
+If Bucket 5 (Goopie) is drawn, or if --goopie is passed, it points to the
+dedicated Goopie workflow files in buckets/goopie/.
 
 Usage (from anywhere):
-    python3 scripts/draw_bucket.py            # random bucket; codes if Bucket 1
+    python3 scripts/draw_bucket.py            # random bucket from 1-5
     python3 scripts/draw_bucket.py --anime    # force Bucket 1 and draw 3 codes
+    python3 scripts/draw_bucket.py --goopie   # force Bucket 5 (Goopie workflow)
     python3 scripts/draw_bucket.py --codes 5  # draw 5 codes instead of 3
     python3 scripts/draw_bucket.py --seed 42  # reproducible draw (for testing)
 
@@ -25,6 +28,7 @@ BUCKETS = {
     2: ("The 4 viral hook shapes", "data/viral-20-analysis.md"),
     3: ("Everyday feelings & acts as triggers", "fear, crying, lying, wishing, waving, sneezing, blinking, being ignored, being left out, growing up, embarrassment, jealousy"),
     4: ("Relatable contrasts & comedy", "underdog vs absurd crowd, absurd status ladders, everyday chores turned extreme"),
+    5: ("Goopie", "26-route public-source scan + 3-reviewer chatroom; workflow in buckets/goopie/START-HERE.md and buckets/goopie/WORKFLOW.md"),
 }
 
 # Matches taxonomy rows like: | 5b | Forbidden places | Zones that ... | original |
@@ -55,15 +59,33 @@ def load_codes(taxonomy_path: Path):
     return codes
 
 
+def print_goopie_instructions() -> None:
+    print("\nRun the dedicated Goopie bucket workflow:")
+    print("  1. Read buckets/goopie/START-HERE.md first, then buckets/goopie/WORKFLOW.md.")
+    print("  2. Run the fresh 26-route public-source scan and the 3-reviewer chatroom")
+    print("     (or the manual / solo fallback described in START-HERE.md).")
+    print("  3. Deliver only the 4-part winner brief: Topic, Why it won,")
+    print("     Where it came from, How it progresses (idea level only).")
+    print("\nOptional offline check of the recorded Grocery Train run:")
+    print("  python3 buckets/goopie/replay/verify_replay.py")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Draw a random idea bucket for Roblox Topic Finder.")
-    parser.add_argument("--anime", action="store_true", help="force Bucket 1 (anime world concepts) and draw codes")
+    forced = parser.add_mutually_exclusive_group()
+    forced.add_argument("--anime", action="store_true", help="force Bucket 1 (anime world concepts) and draw codes")
+    forced.add_argument("--goopie", action="store_true", help="force Bucket 5 (Goopie 26-route public-source workflow)")
     parser.add_argument("--codes", type=int, default=3, help="how many taxonomy codes to draw for Bucket 1 (default: 3)")
     parser.add_argument("--seed", type=int, default=None, help="random seed for a reproducible draw")
     args = parser.parse_args()
 
     rng = random.Random(args.seed)
-    bucket = 1 if args.anime else rng.choice(sorted(BUCKETS))
+    if args.anime:
+        bucket = 1
+    elif args.goopie:
+        bucket = 5
+    else:
+        bucket = rng.choice(sorted(BUCKETS))
     name, source = BUCKETS[bucket]
     print(f"Bucket {bucket} - {name}")
     print(f"  Source: {source}")
@@ -74,6 +96,8 @@ def main() -> None:
         print(f"\nDrawn {k} of {len(codes)} world-concept codes (borrow the world concept, never the plot):")
         for code, cname, definition in rng.sample(codes, k):
             print(f"  [{code}] {cname}: {definition}")
+    elif bucket == 5:
+        print_goopie_instructions()
     else:
         print("\nBrainstorm 12-15 opening lines from this bucket, then filter down to ONE Concept Card.")
 

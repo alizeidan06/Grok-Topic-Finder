@@ -2,7 +2,8 @@
 name: Roblox Topic Finder
 description: >-
   Use when generating a viral Roblox "In this town / In this world" opening
-  concept. Deliver one Concept Card and stop—openings only, with no plots or scripts.
+  concept across Buckets 1–5 (including the Goopie 26-route public-source
+  workflow in Bucket 5; idea level only—no scripts).
 ---
 # Roblox Topic Finder
 
@@ -10,7 +11,7 @@ description: >-
 
 ## When to use
 Use when generating a new **opening concept** for a viral Roblox "In this town / In this world" short story video (TikTok, YouTube Shorts, Instagram Reels, 1–2 minutes).
-**Openings only.** Deliver ONE top opening concept as a Concept Card and stop. Do NOT lock in a villain, twist, full plot, or script.
+**Idea level only.** Deliver ONE top opening concept and stop. Do NOT lock in a villain, twist, full plot, or script.
 
 ## Core rules
 1. **Deliver ONE chosen top opening concept** unless the creator explicitly asks for multiple. Brainstorm and filter internally, then hand over the single best winner.
@@ -29,26 +30,33 @@ Use when generating a new **opening concept** for a viral Roblox "In this town /
 9. **Personal trigger (preferred, not required):** Rules set off by something everyone feels or does (fear, crying, lying, wishing, waving, being ignored, being left out, growing up) consistently hit harder.
 
 ## Idea buckets (pick at random unless the creator names a vibe or bucket)
-Draw randomly across buckets by default with `python3 scripts/draw_bucket.py` (or run `python3 scripts/draw_bucket.py --anime` to force Bucket 1). If Bucket 1 is drawn, the script also prints 3 random codes from the 43 in `data/taxonomy.md`; borrow the *world concept*, never the plot.
+Draw randomly across Buckets 1–5 by default with `python3 scripts/draw_bucket.py` (or run `python3 scripts/draw_bucket.py --anime` to force Bucket 1, or `python3 scripts/draw_bucket.py --goopie` to force Bucket 5). If Bucket 1 is drawn, the script also prints 3 random codes from the 43 in `data/taxonomy.md`; borrow the *world concept*, never the plot.
 
 All paths below are relative to the repository root.
 - **Bucket 1 — Anime world-concept subcategories (43 codes):** `data/taxonomy.md` and the source notes in `data/topic-sources/` (`anime-concept-bank.md`, `anime-top10.md`, `anime-viral-concepts.md`, `everyday-ideas-43.md`).
 - **Bucket 2 — The 4 viral hook shapes:** impossible mechanic, costly rule as fact, "everyone does X except me", sharp relatable contrast. Reference patterns in `data/viral-20-analysis.md`.
 - **Bucket 3 — Everyday feelings & acts as triggers:** fear, crying, lying, wishing, waving, sneezing, blinking, being ignored, being left out, growing up, embarrassment, jealousy.
 - **Bucket 4 — Relatable contrasts & comedy:** mundane underdog vs absurd crowd ("everyone is at the party while I..."), absurd status ladders, everyday chores turned extreme.
+- **Bucket 5 — Goopie:** a dedicated 26-route public-source scan + 3-reviewer chatroom workflow. Files: `buckets/goopie/START-HERE.md` (read first), `buckets/goopie/WORKFLOW.md`, and the recorded offline replay in `buckets/goopie/replay/`.
 
 ## Workflow
-1. **Draw:** Unless the creator specifies a vibe or bucket, pick a bucket at random with `python3 scripts/draw_bucket.py` (if Bucket 1 is drawn, the script prints 3 random codes).
-2. **Brainstorm 12–15 raw opening lines internally**, spanning different hook shapes and moods (funny, eerie, wondrous, emotional).
-3. **Hard-filter every candidate** against the Core Rules above. Drop anything that feels like a mild ban, a repeat, confusing, or weak on vehicle fit.
-4. **Stress-test the top 3** by sketching 3–5 "how life works here" glimpses (funny or eerie everyday consequences). If the concept can't produce vivid, instantly visual everyday consequences, drop it.
-5. **Pick ONE winner** and present it cleanly as the Concept Card, then stop.
+1. **Draw:** Unless the creator specifies a vibe or bucket, pick a bucket at random with `python3 scripts/draw_bucket.py` (if Bucket 1 is drawn, the script prints 3 random codes; if Bucket 5 is drawn, the script points to the Goopie files). If the creator names Goopie or Bucket 5, use Bucket 5.
+2. **Branch on the bucket:**
+   - **Bucket 5 (Goopie) drawn or requested:** read `buckets/goopie/START-HERE.md` and `buckets/goopie/WORKFLOW.md` and run that exact workflow: the fresh 26-route public-source scan, then the independent 3-reviewer chatroom (or the manual chatroom / solo fallback described in `START-HERE.md` if you cannot open other chats), the source progression check, and the one-topic selection. Deliver **only the 4-part winner brief** defined in `buckets/goopie/WORKFLOW.md`: **Topic**, **Why it won**, **Where it came from**, **How it progresses** (two or three beats). Keep it at the idea level, keep the research ledger in your work notes, and stop after the brief. To check the recorded Grocery Train run offline, run `python3 buckets/goopie/replay/verify_replay.py`.
+   - **Buckets 1–4 drawn or requested:** run steps 3–6 below and deliver ONE Concept Card.
+3. **Brainstorm 12–15 raw opening lines internally**, spanning different hook shapes and moods (funny, eerie, wondrous, emotional).
+4. **Hard-filter every candidate** against the Core Rules above. Drop anything that feels like a mild ban, a repeat, confusing, or weak on vehicle fit.
+5. **Stress-test the top 3** by sketching 3–5 "how life works here" glimpses (funny or eerie everyday consequences). If the concept can't produce vivid, instantly visual everyday consequences, drop it.
+6. **Pick ONE winner** and present it cleanly as the Concept Card, then stop.
 
-## Output format (Concept Card — one winner)
+## Output format (Buckets 1–4: Concept Card — one winner)
 - **Opening line:** `"In this town / In this world, ..."` (plain fact, 1–2 crisp sentences)
 - **The catch / cost:** One line (if there is one; omit if the opening line already carries it)
 - **How life works here (3–5 quick glimpses):** Vivid, visual, funny or eerie everyday consequences that prove the concept has legs
 - **Hook shape & source:** Which of the 4 hook shapes + which bucket/code it came from
 - **Story potential:** One short line on what kinds of vibes it could carry (no plot, no villain, no twist locked in)
 
-End your response after the Concept Card. This workflow delivers opening concepts only—no plots or scripts.
+## Output format (Bucket 5: Goopie winner brief)
+Use the 4-part brief exactly as `buckets/goopie/WORKFLOW.md` defines it (Topic, Why it won, Where it came from, How it progresses). See `buckets/goopie/replay/EXPECTED-BRIEF.md` for the recorded example.
+
+End your response after the Concept Card (Buckets 1–4) or the Goopie winner brief (Bucket 5). This workflow delivers opening concepts at the idea level only—no scripts.
