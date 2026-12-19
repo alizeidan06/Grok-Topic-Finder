@@ -11,7 +11,7 @@ Finds **one** striking opening concept. It draws an idea bucket at random from B
 
 - **Buckets 1–4:** it brainstorms 12–15 opening lines internally, filters them against the core rules, stress-tests the top 3, and returns a single **Concept Card**: the opening line, the catch, 3–5 "how life works here" glimpses, the hook shape, and story potential. No villain, twist, or plot is locked in, and the response ends after the Concept Card.
 - **Bucket 5 — Goopie:** it runs the dedicated Goopie workflow instead: a fresh public-source scan across 26 routes, an independent three-reviewer chatroom (with manual or solo fallbacks), a source progression check, and a one-topic selection. It returns only the **4-part winner brief**: Topic, Why it won, Where it came from, and How it progresses (idea level only).
-- **Bucket 6 — Anime Recreations:** it starts from an actual real anime and recreates its iconic Episode-1 premise or single-mechanic hook as a Roblox video. It draws 3 real anime from a 56-anime bank, filters them with the 1-Minute Roblox Filter, picks one, and chooses **Direct Roblox Recreation** or **Disguised Roblox-ified**, whichever fits that anime best. It returns a single **Anime Recreation Card** (idea level only). Unlike Bucket 1, which borrows an abstract world concept and invents a new rule, Bucket 6 recreates a real anime.
+- **Bucket 6 — Anime Recreations:** it starts from an actual real anime and recreates its iconic Episode-1 premise or single-mechanic hook as a Roblox video. It draws 3 real anime from a 56-anime bank, filters them with the 1-Minute Roblox Filter, picks one, and chooses **Direct Roblox Recreation** or **Disguised Roblox-ified**, whichever fits that anime best. It returns an ultra-short topic (idea level only): the anime title with its Direct or Disguised tag, the one-line Roblox opening, and 1–2 short sentences of extra detail if needed. Unlike Bucket 1, which borrows an abstract world concept and invents a new rule, Bucket 6 recreates a real anime.
 
 ## Quick start
 
@@ -21,7 +21,7 @@ Finds **one** striking opening concept. It draws an idea bucket at random from B
    - Cursor: `.cursor/skills/`
    - Claude Code: `.claude/skills/`
    - Other agents: wherever your tool loads `SKILL.md` files.
-3. Ask for a topic, for example: *"Find me a Roblox topic idea."* The assistant runs the workflow and replies with one opening concept (a Concept Card for Buckets 1–4, the 4-part Goopie brief for Bucket 5, or an Anime Recreation Card for Bucket 6).
+3. Ask for a topic, for example: *"Find me a Roblox topic idea."* The assistant runs the workflow and replies with one opening concept (a Concept Card for Buckets 1–4, the 4-part Goopie brief for Bucket 5, or an ultra-short topic for Bucket 6).
 
 ### In any chat LLM (ChatGPT, Claude, Grok, Gemini, etc.)
 1. Paste the contents of `skills/roblox-topic-finder/SKILL.md` into the chat, plus the reference files it points to (`data/taxonomy.md`, `data/viral-20-analysis.md`, files in `data/topic-sources/`, and `buckets/`) if you want the model to use them.
@@ -49,7 +49,7 @@ Requires Python 3.7+ and only the standard library. If you can't run scripts, ju
 | 3 — Everyday feelings & acts as triggers | Listed in the skill | Concept Card |
 | 4 — Relatable contrasts & comedy | Listed in the skill | Concept Card |
 | 5 — Goopie | [buckets/goopie/](buckets/goopie/) | 4-part winner brief |
-| 6 — Anime Recreations | [buckets/anime-recreations/](buckets/anime-recreations/) | Anime Recreation Card |
+| 6 — Anime Recreations | [buckets/anime-recreations/](buckets/anime-recreations/) | Ultra-short topic |
 
 ### Bucket 5 — Goopie
 When Bucket 5 is drawn (`python3 scripts/draw_bucket.py --goopie` forces it), the assistant follows the Goopie workflow instead of the Concept Card steps:
@@ -72,7 +72,7 @@ When Bucket 6 is drawn (`python3 scripts/draw_bucket.py --anime-recreation` forc
 1. Optionally add a live trending pick from AniList or MyAnimeList when web access is available.
 2. Apply the 1-Minute Roblox Filter (zero lore dump, one iconic Episode-1 mechanic, family-friendly Roblox translation, visual clarity, freshness) and pick ONE anime.
 3. Choose **Direct Roblox Recreation** (keep the iconic look recognizable for fans) or **Disguised Roblox-ified** (keep the exact hook, reskinned as an everyday Roblox town or school), whichever fits that anime best.
-4. Deliver ONE Anime Recreation Card: source anime & hook, adaptation style, Roblox opening line, the catch, what stays iconic vs. what gets Roblox-ified, 3–5 blocky 3D visual moments, and story potential.
+4. Deliver ONE ultra-short topic: the anime title with its Direct or Disguised tag, the one-line Roblox opening, and 1–2 short sentences of extra detail if needed. No multi-bullet card.
 
 ## Repository structure
 
@@ -95,7 +95,7 @@ Grok-Topic-Finder/
 │   │       ├── EXPECTED-BRIEF.md             # the recorded "Grocery Train" brief
 │   │       └── verify_replay.py              # offline replay checker
 │   └── anime-recreations/                    # Bucket 6 — Anime Recreations
-│       ├── WORKFLOW.md                       # filter, Direct vs Disguised, card format
+│       ├── WORKFLOW.md                       # filter, Direct vs Disguised, ultra-short topic format
 │       └── anime-bank.md                     # 56 real anime in 8 mechanic categories
 ├── data/
 │   ├── taxonomy.md                           # 43 world-concept subcategories (Bucket 1)

@@ -154,7 +154,7 @@ def print_anime_recreation(count: int, rng: random.Random) -> None:
     print("  2. Optionally add a live trending pick from AniList or MyAnimeList if web access is available.")
     print("  3. Apply the 1-Minute Roblox Filter and pick ONE anime.")
     print("  4. Choose Direct Roblox Recreation or Disguised Roblox-ified, whichever fits that anime best.")
-    print("  5. Deliver ONE Anime Recreation Card (idea level only) and stop.")
+    print("  5. Deliver ONE ultra-short topic (anime + style tag + opening line + 1-2 short sentences of detail if needed) and stop.")
 
 
 def main() -> None:

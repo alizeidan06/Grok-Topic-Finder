@@ -45,7 +45,7 @@ All paths below are relative to the repository root.
 1. **Draw:** Unless the creator specifies a vibe or bucket, pick a bucket at random with `python3 scripts/draw_bucket.py` (if Bucket 1 is drawn, the script prints 3 random codes; if Bucket 5 is drawn, the script points to the Goopie files; if Bucket 6 is drawn, the script prints 3 random real anime). If the creator names Goopie or Bucket 5, use Bucket 5. If the creator names Anime Recreations or Bucket 6, use Bucket 6.
 2. **Branch on the bucket:**
    - **Bucket 5 (Goopie) drawn or requested:** read `buckets/goopie/START-HERE.md` and `buckets/goopie/WORKFLOW.md` and run that exact workflow: the fresh 26-route public-source scan, then the independent 3-reviewer chatroom (or the manual chatroom / solo fallback described in `START-HERE.md` if you cannot open other chats), the source progression check, and the one-topic selection. Deliver **only the 4-part winner brief** defined in `buckets/goopie/WORKFLOW.md`: **Topic**, **Why it won**, **Where it came from**, **How it progresses** (two or three beats). Keep it at the idea level, keep the research ledger in your work notes, and stop after the brief. To check the recorded Grocery Train run offline, run `python3 buckets/goopie/replay/verify_replay.py`.
-   - **Bucket 6 (Anime Recreations) drawn or requested:** read `buckets/anime-recreations/WORKFLOW.md` and use the 3 anime candidates the script drew from `buckets/anime-recreations/anime-bank.md` (optionally add a live trending pick from AniList or MyAnimeList). Apply the 1-Minute Roblox Filter, pick ONE real anime, choose **Direct Roblox Recreation** or **Disguised Roblox-ified** (whichever fits that anime best, with 1 line on why), sketch 3–5 blocky 3D Roblox visual moments, and deliver **ONE Anime Recreation Card**. Keep it at the idea level and stop after the card.
+   - **Bucket 6 (Anime Recreations) drawn or requested:** read `buckets/anime-recreations/WORKFLOW.md` and use the 3 anime candidates the script drew from `buckets/anime-recreations/anime-bank.md` (optionally add a live trending pick from AniList or MyAnimeList). Apply the 1-Minute Roblox Filter, pick ONE real anime, choose **Direct Roblox Recreation** or **Disguised Roblox-ified** internally (whichever fits that anime best), and deliver **ONE ultra-short topic** in the Bucket 6 format below: the anime title with its Direct or Disguised tag, the one-sentence Roblox opening line, and at most 1–2 short sentences of extra detail only if needed. No multi-bullet card, no scene list, no style explanation. Keep it at the idea level and stop after the topic.
    - **Buckets 1–4 drawn or requested:** run steps 3–6 below and deliver ONE Concept Card.
 3. **Brainstorm 12–15 raw opening lines internally**, spanning different hook shapes and moods (funny, eerie, wondrous, emotional).
 4. **Hard-filter every candidate** against the Core Rules above. Drop anything that feels like a mild ban, a repeat, confusing, or weak on vehicle fit.
@@ -62,15 +62,14 @@ All paths below are relative to the repository root.
 ## Output format (Bucket 5: Goopie winner brief)
 Use the 4-part brief exactly as `buckets/goopie/WORKFLOW.md` defines it (Topic, Why it won, Where it came from, How it progresses). See `buckets/goopie/replay/EXPECTED-BRIEF.md` for the recorded example.
 
-## Output format (Bucket 6: Anime Recreation Card — one winner)
-- **Source anime & hook:** Exact anime title + the specific Episode-1 premise or iconic mechanic being recreated
-- **Adaptation style:** `Direct Roblox Recreation` or `Disguised Roblox-ified` (plus 1 short line on why it fits this anime best)
-- **Roblox opening line:** `"In this town / In this world, ..."` (plain fact, 1–2 crisp sentences, zero anime jargon)
-- **The catch / cost:** One line (omit if already inside line 1)
-- **What stays iconic vs. what gets Roblox-ified:** 2 quick bullets (what fans recognize vs. how it's simplified or made family-friendly for Roblox)
-- **How scenes play out in Roblox (3–5 visual moments):** Concrete blocky 3D visual beats
-- **Story potential:** One short line on the vibe or hook pull (idea level only, no plot lock-in, no script)
+## Output format (Bucket 6: ultra-short topic — one winner)
 
-See `buckets/anime-recreations/WORKFLOW.md` for the full Bucket 6 rules and an example card.
+```markdown
+**<Anime Title> (Direct | Disguised):** "In this town / In this world, ..."
 
-End your response after the Concept Card (Buckets 1–4), the Goopie winner brief (Bucket 5), or the Anime Recreation Card (Bucket 6). This workflow delivers opening concepts at the idea level only—no scripts.
+1–2 short sentences of extra detail only if needed. Nothing else.
+```
+
+See `buckets/anime-recreations/WORKFLOW.md` for the full Bucket 6 rules and an example.
+
+End your response after the Concept Card (Buckets 1–4), the Goopie winner brief (Bucket 5), or the ultra-short topic (Bucket 6). This workflow delivers opening concepts at the idea level only—no scripts.
