@@ -7,10 +7,11 @@ It delivers **opening concepts only**, at the idea level. It does **not** write 
 ## What it does
 
 **Roblox Topic Finder** ([skills/roblox-topic-finder/SKILL.md](skills/roblox-topic-finder/SKILL.md))
-Finds **one** striking opening concept. It draws an idea bucket at random from Buckets 1–5:
+Finds **one** striking opening concept. It draws an idea bucket at random from Buckets 1–6:
 
 - **Buckets 1–4:** it brainstorms 12–15 opening lines internally, filters them against the core rules, stress-tests the top 3, and returns a single **Concept Card**: the opening line, the catch, 3–5 "how life works here" glimpses, the hook shape, and story potential. No villain, twist, or plot is locked in, and the response ends after the Concept Card.
 - **Bucket 5 — Goopie:** it runs the dedicated Goopie workflow instead: a fresh public-source scan across 26 routes, an independent three-reviewer chatroom (with manual or solo fallbacks), a source progression check, and a one-topic selection. It returns only the **4-part winner brief**: Topic, Why it won, Where it came from, and How it progresses (idea level only).
+- **Bucket 6 — Anime Recreations:** it starts from an actual real anime and recreates its iconic Episode-1 premise or single-mechanic hook as a Roblox video. It draws 3 real anime from a 56-anime bank, filters them with the 1-Minute Roblox Filter, picks one, and chooses **Direct Roblox Recreation** or **Disguised Roblox-ified**, whichever fits that anime best. It returns a single **Anime Recreation Card** (idea level only). Unlike Bucket 1, which borrows an abstract world concept and invents a new rule, Bucket 6 recreates a real anime.
 
 ## Quick start
 
@@ -20,23 +21,24 @@ Finds **one** striking opening concept. It draws an idea bucket at random from B
    - Cursor: `.cursor/skills/`
    - Claude Code: `.claude/skills/`
    - Other agents: wherever your tool loads `SKILL.md` files.
-3. Ask for a topic, for example: *"Find me a Roblox topic idea."* The assistant runs the workflow and replies with one opening concept (a Concept Card for Buckets 1–4, or the 4-part Goopie brief for Bucket 5).
+3. Ask for a topic, for example: *"Find me a Roblox topic idea."* The assistant runs the workflow and replies with one opening concept (a Concept Card for Buckets 1–4, the 4-part Goopie brief for Bucket 5, or an Anime Recreation Card for Bucket 6).
 
 ### In any chat LLM (ChatGPT, Claude, Grok, Gemini, etc.)
-1. Paste the contents of `skills/roblox-topic-finder/SKILL.md` into the chat, plus the reference files it points to (`data/taxonomy.md`, `data/viral-20-analysis.md`, files in `data/topic-sources/`, and `buckets/goopie/`) if you want the model to use them.
+1. Paste the contents of `skills/roblox-topic-finder/SKILL.md` into the chat, plus the reference files it points to (`data/taxonomy.md`, `data/viral-20-analysis.md`, files in `data/topic-sources/`, and `buckets/`) if you want the model to use them.
 2. Ask: *"Run the Grok Topic Finder workflow."* The model replies with one opening concept.
 
 ### The random bucket draw
 The workflow picks its idea source at random so ideas don't all come from the same place:
 
 ```bash
-python3 scripts/draw_bucket.py           # draws Bucket 1-5; if Bucket 1, also draws 3 taxonomy codes
-python3 scripts/draw_bucket.py --anime   # force Bucket 1 (anime world concepts) and draw 3 codes
-python3 scripts/draw_bucket.py --goopie  # force Bucket 5 (Goopie workflow)
+python3 scripts/draw_bucket.py                     # draws Bucket 1-6; Bucket 1 also draws 3 taxonomy codes, Bucket 6 draws 3 anime
+python3 scripts/draw_bucket.py --anime             # force Bucket 1 (anime world concepts) and draw 3 codes
+python3 scripts/draw_bucket.py --goopie            # force Bucket 5 (Goopie workflow)
+python3 scripts/draw_bucket.py --anime-recreation  # force Bucket 6 (Anime Recreations) and draw 3 anime
 python3 scripts/draw_bucket.py --seed 42 # reproducible draw
 ```
 
-Requires Python 3.7+ and only the standard library. If you can't run scripts, just pick a bucket from 1 to 5 yourself.
+Requires Python 3.7+ and only the standard library. If you can't run scripts, just pick a bucket from 1 to 6 yourself.
 
 ## Idea buckets
 
@@ -47,6 +49,7 @@ Requires Python 3.7+ and only the standard library. If you can't run scripts, ju
 | 3 — Everyday feelings & acts as triggers | Listed in the skill | Concept Card |
 | 4 — Relatable contrasts & comedy | Listed in the skill | Concept Card |
 | 5 — Goopie | [buckets/goopie/](buckets/goopie/) | 4-part winner brief |
+| 6 — Anime Recreations | [buckets/anime-recreations/](buckets/anime-recreations/) | Anime Recreation Card |
 
 ### Bucket 5 — Goopie
 When Bucket 5 is drawn (`python3 scripts/draw_bucket.py --goopie` forces it), the assistant follows the Goopie workflow instead of the Concept Card steps:
@@ -63,6 +66,14 @@ python3 buckets/goopie/replay/verify_replay.py
 
 If the recorded fixture passes, the checker prints the saved brief. A fresh scan follows the same decision process but can pick a different winning topic.
 
+### Bucket 6 — Anime Recreations
+When Bucket 6 is drawn (`python3 scripts/draw_bucket.py --anime-recreation` forces it), the script prints 3 random real anime from 3 different mechanic categories in [buckets/anime-recreations/anime-bank.md](buckets/anime-recreations/anime-bank.md). The assistant then follows [buckets/anime-recreations/WORKFLOW.md](buckets/anime-recreations/WORKFLOW.md):
+
+1. Optionally add a live trending pick from AniList or MyAnimeList when web access is available.
+2. Apply the 1-Minute Roblox Filter (zero lore dump, one iconic Episode-1 mechanic, family-friendly Roblox translation, visual clarity, freshness) and pick ONE anime.
+3. Choose **Direct Roblox Recreation** (keep the iconic look recognizable for fans) or **Disguised Roblox-ified** (keep the exact hook, reskinned as an everyday Roblox town or school), whichever fits that anime best.
+4. Deliver ONE Anime Recreation Card: source anime & hook, adaptation style, Roblox opening line, the catch, what stays iconic vs. what gets Roblox-ified, 3–5 blocky 3D visual moments, and story potential.
+
 ## Repository structure
 
 ```
@@ -70,19 +81,22 @@ Grok-Topic-Finder/
 ├── README.md
 ├── LICENSE
 ├── skills/
-│   └── roblox-topic-finder/SKILL.md          # one opening concept (Buckets 1-5)
+│   └── roblox-topic-finder/SKILL.md          # one opening concept (Buckets 1-6)
 ├── scripts/
-│   └── draw_bucket.py                        # random idea-bucket draw (1-5)
+│   └── draw_bucket.py                        # random idea-bucket draw (1-6)
 ├── buckets/
-│   └── goopie/                               # Bucket 5 — Goopie workflow
-│       ├── START-HERE.md                     # how to launch a Goopie run or replay
-│       ├── WORKFLOW.md                       # 26-route scan, chatroom, selection, brief
-│       └── replay/
-│           ├── SOURCE-RECORD.md              # frozen 26-route source record
-│           ├── REVIEW-RECORD.md              # recorded reviewer judgments
-│           ├── ballots.json                  # recorded ballots
-│           ├── EXPECTED-BRIEF.md             # the recorded "Grocery Train" brief
-│           └── verify_replay.py              # offline replay checker
+│   ├── goopie/                               # Bucket 5 — Goopie workflow
+│   │   ├── START-HERE.md                     # how to launch a Goopie run or replay
+│   │   ├── WORKFLOW.md                       # 26-route scan, chatroom, selection, brief
+│   │   └── replay/
+│   │       ├── SOURCE-RECORD.md              # frozen 26-route source record
+│   │       ├── REVIEW-RECORD.md              # recorded reviewer judgments
+│   │       ├── ballots.json                  # recorded ballots
+│   │       ├── EXPECTED-BRIEF.md             # the recorded "Grocery Train" brief
+│   │       └── verify_replay.py              # offline replay checker
+│   └── anime-recreations/                    # Bucket 6 — Anime Recreations
+│       ├── WORKFLOW.md                       # filter, Direct vs Disguised, card format
+│       └── anime-bank.md                     # 56 real anime in 8 mechanic categories
 ├── data/
 │   ├── taxonomy.md                           # 43 world-concept subcategories (Bucket 1)
 │   ├── viral-20-analysis.md                  # analysis of viral Roblox Reels
@@ -100,6 +114,8 @@ Grok-Topic-Finder/
 1. Add a reference file under `data/`, `data/topic-sources/`, or a folder under `buckets/`.
 2. Describe the new bucket in the "Idea buckets" section of `skills/roblox-topic-finder/SKILL.md`.
 3. Add it to the `BUCKETS` dictionary in `scripts/draw_bucket.py` so it can be drawn at random.
+
+To add anime to Bucket 6, add a line in the same `- **Title** [Direct | Disguised | Either]: hook — *Roblox angle:* phrase` format under a numbered category in `buckets/anime-recreations/anime-bank.md`; the draw script picks up every such line automatically.
 
 To add new world-concept codes to Bucket 1, add a row to the right category table in `data/taxonomy.md` using the next free code in that category; the draw script picks up every coded row automatically.
 

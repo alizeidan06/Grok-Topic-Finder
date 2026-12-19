@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Random idea-bucket draw for Roblox Topic Finder (Grok Topic Finder).
 
-Draws one idea bucket at random from Buckets 1-5. If Bucket 1 (anime world
+Draws one idea bucket at random from Buckets 1-6. If Bucket 1 (anime world
 concepts) is drawn, or if --anime is passed, it also draws 3 random subcategory
 codes from data/taxonomy.md and prints each code, name and one-line definition.
 If Bucket 5 (Goopie) is drawn, or if --goopie is passed, it points to the
 dedicated Goopie workflow files in buckets/goopie/.
+If Bucket 6 (Anime Recreations) is drawn, or if --anime-recreation is passed,
+it draws 3 random real anime from different mechanic categories in
+buckets/anime-recreations/anime-bank.md and points to that bucket's workflow.
 
 Usage (from anywhere):
-    python3 scripts/draw_bucket.py            # random bucket from 1-5
-    python3 scripts/draw_bucket.py --anime    # force Bucket 1 and draw 3 codes
-    python3 scripts/draw_bucket.py --goopie   # force Bucket 5 (Goopie workflow)
-    python3 scripts/draw_bucket.py --codes 5  # draw 5 codes instead of 3
-    python3 scripts/draw_bucket.py --seed 42  # reproducible draw (for testing)
+    python3 scripts/draw_bucket.py                     # random bucket from 1-6
+    python3 scripts/draw_bucket.py --anime             # force Bucket 1 and draw 3 codes
+    python3 scripts/draw_bucket.py --goopie            # force Bucket 5 (Goopie workflow)
+    python3 scripts/draw_bucket.py --anime-recreation  # force Bucket 6 and draw 3 anime
+    python3 scripts/draw_bucket.py --codes 5           # draw 5 codes (Bucket 1) or anime (Bucket 6)
+    python3 scripts/draw_bucket.py --seed 42           # reproducible draw (for testing)
 
 Uses only the Python standard library. Works on macOS, Linux and Windows.
 """
@@ -29,10 +33,21 @@ BUCKETS = {
     3: ("Everyday feelings & acts as triggers", "fear, crying, lying, wishing, waving, sneezing, blinking, being ignored, being left out, growing up, embarrassment, jealousy"),
     4: ("Relatable contrasts & comedy", "underdog vs absurd crowd, absurd status ladders, everyday chores turned extreme"),
     5: ("Goopie", "26-route public-source scan + 3-reviewer chatroom; workflow in buckets/goopie/START-HERE.md and buckets/goopie/WORKFLOW.md"),
+    6: ("Anime Recreations", "real anime recreated as Roblox videos; bank in buckets/anime-recreations/anime-bank.md, workflow in buckets/anime-recreations/WORKFLOW.md"),
 }
 
 # Matches taxonomy rows like: | 5b | Forbidden places | Zones that ... | original |
 ROW = re.compile(r"^\|\s*(\d[a-z])\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|")
+
+# Matches anime-bank category headings like: ## 3. Deadly Games & Absurd Rules
+CATEGORY = re.compile(r"^##\s+(\d+)\.\s+(.+?)\s*$")
+
+# Matches anime-bank entries like:
+# - **Death Note** [Direct]: A student finds ... — *Roblox angle:* black notebook ...
+ANIME = re.compile(
+    r"^-\s+\*\*(.+?)\*\*\s+\[(Direct|Disguised|Either)\]:\s*(.+?)"
+    r"(?:\s+[\u2014-]\s+\*Roblox angle:\*\s*(.+?))?\s*$"
+)
 
 
 def repo_root() -> Path:
@@ -59,6 +74,58 @@ def load_codes(taxonomy_path: Path):
     return codes
 
 
+def load_anime(bank_path: Path):
+    """Return a list of (category, title, style, hook, roblox_angle) from anime-bank.md."""
+    if not bank_path.is_file():
+        sys.exit(f"Error: anime bank not found at {bank_path}")
+    entries = []
+    category = None
+    for line in bank_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        c = CATEGORY.match(line)
+        if c:
+            category = f"{c.group(1)}. {clean_markdown(c.group(2))}"
+            continue
+        if line.startswith("## "):
+            category = None  # a non-numbered section, e.g. the format notes
+            continue
+        if category is None:
+            continue
+        m = ANIME.match(line)
+        if m:
+            entries.append((
+                category,
+                clean_markdown(m.group(1)),
+                m.group(2),
+                clean_markdown(m.group(3)),
+                clean_markdown(m.group(4) or ""),
+            ))
+    if not entries:
+        sys.exit(f"Error: no anime entries found in {bank_path}")
+    return entries
+
+
+def draw_across_categories(entries, k: int, rng: random.Random):
+    """Pick k anime, spreading them across different mechanic categories when possible."""
+    by_category = {}
+    for entry in entries:
+        by_category.setdefault(entry[0], []).append(entry)
+    categories = list(by_category)
+    rng.shuffle(categories)
+    picked = []
+    while len(picked) < k:
+        progressed = False
+        for category in categories:
+            pool = [e for e in by_category[category] if e not in picked]
+            if pool and len(picked) < k:
+                picked.append(rng.choice(pool))
+                progressed = True
+        if not progressed:
+            break
+    rng.shuffle(picked)
+    return picked
+
+
 def print_goopie_instructions() -> None:
     print("\nRun the dedicated Goopie bucket workflow:")
     print("  1. Read buckets/goopie/START-HERE.md first, then buckets/goopie/WORKFLOW.md.")
@@ -70,12 +137,33 @@ def print_goopie_instructions() -> None:
     print("  python3 buckets/goopie/replay/verify_replay.py")
 
 
+def print_anime_recreation(count: int, rng: random.Random) -> None:
+    entries = load_anime(repo_root() / "buckets" / "anime-recreations" / "anime-bank.md")
+    k = max(1, min(count, len(entries)))
+    drawn = draw_across_categories(entries, k, rng)
+    categories = len({e[0] for e in entries})
+    print(f"\nDrawn {k} of {len(entries)} real anime from {categories} mechanic categories")
+    print("(recreate the actual anime, either as a Direct Roblox Recreation or Disguised Roblox-ified):")
+    for i, (category, title, style, hook, angle) in enumerate(drawn, 1):
+        print(f"  {i}. {title} [{style}]  (category {category})")
+        print(f"     Hook: {hook}")
+        if angle:
+            print(f"     Roblox angle: {angle}")
+    print("\nRun the Bucket 6 Anime Recreations workflow:")
+    print("  1. Read buckets/anime-recreations/WORKFLOW.md.")
+    print("  2. Optionally add a live trending pick from AniList or MyAnimeList if web access is available.")
+    print("  3. Apply the 1-Minute Roblox Filter and pick ONE anime.")
+    print("  4. Choose Direct Roblox Recreation or Disguised Roblox-ified, whichever fits that anime best.")
+    print("  5. Deliver ONE Anime Recreation Card (idea level only) and stop.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Draw a random idea bucket for Roblox Topic Finder.")
     forced = parser.add_mutually_exclusive_group()
     forced.add_argument("--anime", action="store_true", help="force Bucket 1 (anime world concepts) and draw codes")
     forced.add_argument("--goopie", action="store_true", help="force Bucket 5 (Goopie 26-route public-source workflow)")
-    parser.add_argument("--codes", type=int, default=3, help="how many taxonomy codes to draw for Bucket 1 (default: 3)")
+    forced.add_argument("--anime-recreation", action="store_true", help="force Bucket 6 (Anime Recreations) and draw real anime")
+    parser.add_argument("--codes", type=int, default=3, help="how many taxonomy codes (Bucket 1) or anime (Bucket 6) to draw (default: 3)")
     parser.add_argument("--seed", type=int, default=None, help="random seed for a reproducible draw")
     args = parser.parse_args()
 
@@ -84,6 +172,8 @@ def main() -> None:
         bucket = 1
     elif args.goopie:
         bucket = 5
+    elif args.anime_recreation:
+        bucket = 6
     else:
         bucket = rng.choice(sorted(BUCKETS))
     name, source = BUCKETS[bucket]
@@ -98,6 +188,8 @@ def main() -> None:
             print(f"  [{code}] {cname}: {definition}")
     elif bucket == 5:
         print_goopie_instructions()
+    elif bucket == 6:
+        print_anime_recreation(args.codes, rng)
     else:
         print("\nBrainstorm 12-15 opening lines from this bucket, then filter down to ONE Concept Card.")
 
