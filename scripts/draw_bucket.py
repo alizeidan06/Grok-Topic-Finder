@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Random idea-bucket draw for Roblox Topic Finder (Grok Topic Finder).
 
-Draws one idea bucket at random from Buckets 1-6. If Bucket 1 (anime world
+Draws one idea bucket at random from Buckets 1-7. If Bucket 1 (anime world
 concepts) is drawn, or if --anime is passed, it also draws 3 random subcategory
 codes from data/taxonomy.md and prints each code, name and one-line definition.
 If Bucket 5 (Goopie) is drawn, or if --goopie is passed, it points to the
@@ -9,12 +9,16 @@ dedicated Goopie workflow files in buckets/goopie/.
 If Bucket 6 (Anime Recreations) is drawn, or if --anime-recreation is passed,
 it draws 3 random real anime from different mechanic categories in
 buckets/anime-recreations/anime-bank.md and points to that bucket's workflow.
+If Bucket 7 (Anthology) is drawn, or if --anthology is passed, it picks one
+unused idea at random from buckets/anthology/ideas.json and marks that idea
+used in buckets/anthology/used.json so it is never picked again.
 
 Usage (from anywhere):
-    python3 scripts/draw_bucket.py                     # random bucket from 1-6
+    python3 scripts/draw_bucket.py                     # random bucket from 1-7
     python3 scripts/draw_bucket.py --anime             # force Bucket 1 and draw 3 codes
     python3 scripts/draw_bucket.py --goopie            # force Bucket 5 (Goopie workflow)
     python3 scripts/draw_bucket.py --anime-recreation  # force Bucket 6 and draw 3 anime
+    python3 scripts/draw_bucket.py --anthology         # force Bucket 7 and pick one unused anthology idea
     python3 scripts/draw_bucket.py --codes 5           # draw 5 codes (Bucket 1) or anime (Bucket 6)
     python3 scripts/draw_bucket.py --seed 42           # reproducible draw (for testing)
 
@@ -34,6 +38,7 @@ BUCKETS = {
     4: ("Relatable contrasts & comedy", "underdog vs absurd crowd, absurd status ladders, everyday chores turned extreme"),
     5: ("Goopie", "26-route public-source scan + 3-reviewer chatroom; workflow in buckets/goopie/START-HERE.md and buckets/goopie/WORKFLOW.md"),
     6: ("Anime Recreations", "real anime recreated as Roblox videos; bank in buckets/anime-recreations/anime-bank.md, workflow in buckets/anime-recreations/WORKFLOW.md"),
+    7: ("Anthology", "741 Roblox ideas from The Twilight Zone and Are You Afraid of the Dark?; pool in buckets/anthology/ideas.json, workflow in buckets/anthology/WORKFLOW.md"),
 }
 
 # Matches taxonomy rows like: | 5b | Forbidden places | Zones that ... | original |
@@ -157,12 +162,31 @@ def print_anime_recreation(count: int, rng: random.Random) -> None:
     print("  5. Deliver ONE ultra-short topic (anime + style tag + opening line + 1-2 short sentences of detail if needed) and stop.")
 
 
+def print_anthology(seed) -> None:
+    import importlib.util
+
+    picker_path = repo_root() / "buckets" / "anthology" / "pick_idea.py"
+    spec = importlib.util.spec_from_file_location("anthology_pick_idea", picker_path)
+    picker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(picker)
+    choice, left = picker.pick(seed)
+    print("\nRun the Bucket 7 Anthology workflow: buckets/anthology/WORKFLOW.md")
+    if choice is None:
+        print("No unused anthology ideas left. Do not reuse an idea.")
+        return
+    print("\nPicked one unused idea at random and marked it used:")
+    print(f"  {picker.format_topic(choice)}")
+    print(f"  {choice['id']} is now in buckets/anthology/used.json. Unused left: {left}")
+    print("\nDeliver this one topic in the ultra-short format and stop.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Draw a random idea bucket for Roblox Topic Finder.")
     forced = parser.add_mutually_exclusive_group()
     forced.add_argument("--anime", action="store_true", help="force Bucket 1 (anime world concepts) and draw codes")
     forced.add_argument("--goopie", action="store_true", help="force Bucket 5 (Goopie 26-route public-source workflow)")
     forced.add_argument("--anime-recreation", action="store_true", help="force Bucket 6 (Anime Recreations) and draw real anime")
+    forced.add_argument("--anthology", action="store_true", help="force Bucket 7 (Anthology) and pick one unused idea, which is then marked used")
     parser.add_argument("--codes", type=int, default=3, help="how many taxonomy codes (Bucket 1) or anime (Bucket 6) to draw (default: 3)")
     parser.add_argument("--seed", type=int, default=None, help="random seed for a reproducible draw")
     args = parser.parse_args()
@@ -174,6 +198,8 @@ def main() -> None:
         bucket = 5
     elif args.anime_recreation:
         bucket = 6
+    elif args.anthology:
+        bucket = 7
     else:
         bucket = rng.choice(sorted(BUCKETS))
     name, source = BUCKETS[bucket]
@@ -190,6 +216,8 @@ def main() -> None:
         print_goopie_instructions()
     elif bucket == 6:
         print_anime_recreation(args.codes, rng)
+    elif bucket == 7:
+        print_anthology(args.seed)
     else:
         print("\nBrainstorm 12-15 opening lines from this bucket, then filter down to ONE Concept Card.")
 

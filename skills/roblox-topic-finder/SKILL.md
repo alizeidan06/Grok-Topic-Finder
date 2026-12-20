@@ -2,9 +2,10 @@
 name: Roblox Topic Finder
 description: >-
   Use when generating a viral Roblox "In this town / In this world" opening
-  concept across Buckets 1–6 (including the Goopie 26-route public-source
-  workflow in Bucket 5 and real Anime Recreations in Bucket 6; idea level
-  only—no scripts).
+  concept across Buckets 1–7 (including the Goopie 26-route public-source
+  workflow in Bucket 5, real Anime Recreations in Bucket 6, and the Anthology
+  bucket of Twilight Zone and Are You Afraid of the Dark? ideas in Bucket 7;
+  idea level only—no scripts).
 ---
 # Roblox Topic Finder
 
@@ -31,7 +32,7 @@ Use when generating a new **opening concept** for a viral Roblox "In this town /
 9. **Personal trigger (preferred, not required):** Rules set off by something everyone feels or does (fear, crying, lying, wishing, waving, being ignored, being left out, growing up) consistently hit harder.
 
 ## Idea buckets (pick at random unless the creator names a vibe or bucket)
-Draw randomly across Buckets 1–6 by default with `python3 scripts/draw_bucket.py` (or run `python3 scripts/draw_bucket.py --anime` to force Bucket 1, `python3 scripts/draw_bucket.py --goopie` to force Bucket 5, or `python3 scripts/draw_bucket.py --anime-recreation` to force Bucket 6). If Bucket 1 is drawn, the script also prints 3 random codes from the 43 in `data/taxonomy.md`; borrow the *world concept*, never the plot.
+Draw randomly across Buckets 1–7 by default with `python3 scripts/draw_bucket.py` (or run `python3 scripts/draw_bucket.py --anime` to force Bucket 1, `python3 scripts/draw_bucket.py --goopie` to force Bucket 5, or `python3 scripts/draw_bucket.py --anime-recreation` to force Bucket 6, or `python3 scripts/draw_bucket.py --anthology` to force Bucket 7). If Bucket 1 is drawn, the script also prints 3 random codes from the 43 in `data/taxonomy.md`; borrow the *world concept*, never the plot.
 
 All paths below are relative to the repository root.
 - **Bucket 1 — Anime world-concept subcategories (43 codes):** `data/taxonomy.md` and the source notes in `data/topic-sources/` (`anime-concept-bank.md`, `anime-top10.md`, `anime-viral-concepts.md`, `everyday-ideas-43.md`).
@@ -40,12 +41,14 @@ All paths below are relative to the repository root.
 - **Bucket 4 — Relatable contrasts & comedy:** mundane underdog vs absurd crowd ("everyone is at the party while I..."), absurd status ladders, everyday chores turned extreme.
 - **Bucket 5 — Goopie:** a dedicated 26-route public-source scan + 3-reviewer chatroom workflow. Files: `buckets/goopie/START-HERE.md` (read first), `buckets/goopie/WORKFLOW.md`, and the recorded offline replay in `buckets/goopie/replay/`.
 - **Bucket 6 — Anime Recreations:** actual real anime recreated as 1–2 minute Roblox videos, using a mix of Direct Roblox Recreations and Disguised Roblox-ified recreations (whichever fits the specific anime best). Files: `buckets/anime-recreations/WORKFLOW.md` and the 56-anime bank `buckets/anime-recreations/anime-bank.md`. Unlike Bucket 1, which borrows an abstract world concept and invents a new rule, Bucket 6 recreates a real anime.
+- **Bucket 7 — Anthology:** 741 Roblox opening ideas adapted from the 247 original episodes of The Twilight Zone (1959–1964) and Are You Afraid of the Dark? (1992–2000), with 3 variations per episode. Files: `buckets/anthology/WORKFLOW.md`, the pool `buckets/anthology/ideas.json`, the readable list `buckets/anthology/all_doable_roblox_topics.md`, and the record of used ideas `buckets/anthology/used.json`. This bucket only picks one unused idea at random. As soon as an idea is used, it is recorded and is never used again.
 
 ## Workflow
-1. **Draw:** Unless the creator specifies a vibe or bucket, pick a bucket at random with `python3 scripts/draw_bucket.py` (if Bucket 1 is drawn, the script prints 3 random codes; if Bucket 5 is drawn, the script points to the Goopie files; if Bucket 6 is drawn, the script prints 3 random real anime). If the creator names Goopie or Bucket 5, use Bucket 5. If the creator names Anime Recreations or Bucket 6, use Bucket 6.
+1. **Draw:** Unless the creator specifies a vibe or bucket, pick a bucket at random with `python3 scripts/draw_bucket.py` (if Bucket 1 is drawn, the script prints 3 random codes; if Bucket 5 is drawn, the script points to the Goopie files; if Bucket 6 is drawn, the script prints 3 random real anime; if Bucket 7 is drawn, the script picks one unused Anthology idea and marks it used). If the creator names Goopie or Bucket 5, use Bucket 5. If the creator names Anime Recreations or Bucket 6, use Bucket 6. If the creator names Anthology or Bucket 7, use Bucket 7.
 2. **Branch on the bucket:**
    - **Bucket 5 (Goopie) drawn or requested:** read `buckets/goopie/START-HERE.md` and `buckets/goopie/WORKFLOW.md` and run that exact workflow: the fresh 26-route public-source scan, then the independent 3-reviewer chatroom (or the manual chatroom / solo fallback described in `START-HERE.md` if you cannot open other chats), the source progression check, and the one-topic selection. Deliver **only the 4-part winner brief** defined in `buckets/goopie/WORKFLOW.md`: **Topic**, **Why it won**, **Where it came from**, **How it progresses** (two or three beats). Keep it at the idea level, keep the research ledger in your work notes, and stop after the brief. To check the recorded Grocery Train run offline, run `python3 buckets/goopie/replay/verify_replay.py`.
    - **Bucket 6 (Anime Recreations) drawn or requested:** read `buckets/anime-recreations/WORKFLOW.md` and use the 3 anime candidates the script drew from `buckets/anime-recreations/anime-bank.md` (optionally add a live trending pick from AniList or MyAnimeList). Apply the 1-Minute Roblox Filter, pick ONE real anime, choose **Direct Roblox Recreation** or **Disguised Roblox-ified** internally (whichever fits that anime best), and deliver **ONE ultra-short topic** in the Bucket 6 format below: the anime title with its Direct or Disguised tag, the one-sentence Roblox opening line, and at most 1–2 short sentences of extra detail only if needed. No multi-bullet card, no scene list, no style explanation. Keep it at the idea level and stop after the topic.
+   - **Bucket 7 (Anthology) drawn or requested:** read `buckets/anthology/WORKFLOW.md`. All this bucket does is randomly pick one unused idea from the 741 in `buckets/anthology/ideas.json`. If the random bucket draw already printed a Bucket 7 topic, use that topic, because it is already marked used. Otherwise run `python3 buckets/anthology/pick_idea.py pick`, which picks one unused idea at random and records it in `buckets/anthology/used.json`. As soon as an idea is used, it is never used again. Deliver that one idea exactly as picked, in the Bucket 7 ultra-short format below, and stop. Do not rank, replace, or rewrite it.
    - **Buckets 1–4 drawn or requested:** run steps 3–6 below and deliver ONE Concept Card.
 3. **Brainstorm 12–15 raw opening lines internally**, spanning different hook shapes and moods (funny, eerie, wondrous, emotional).
 4. **Hard-filter every candidate** against the Core Rules above. Drop anything that feels like a mild ban, a repeat, confusing, or weak on vehicle fit.
@@ -72,4 +75,12 @@ Use the 4-part brief exactly as `buckets/goopie/WORKFLOW.md` defines it (Topic, 
 
 See `buckets/anime-recreations/WORKFLOW.md` for the full Bucket 6 rules and an example.
 
-End your response after the Concept Card (Buckets 1–4), the Goopie winner brief (Bucket 5), or the ultra-short topic (Bucket 6). This workflow delivers opening concepts at the idea level only—no scripts.
+## Output format (Bucket 7: Anthology ultra-short topic — one picked idea)
+
+```markdown
+**<Episode Title> (<Show>, S#E#):** "In this town / In this world, ..."
+```
+
+Nothing else. See `buckets/anthology/WORKFLOW.md`.
+
+End your response after the Concept Card (Buckets 1–4), the Goopie winner brief (Bucket 5), the ultra-short topic (Bucket 6), or the ultra-short Anthology topic (Bucket 7). This workflow delivers opening concepts at the idea level only—no scripts.
