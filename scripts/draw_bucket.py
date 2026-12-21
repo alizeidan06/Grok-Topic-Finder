@@ -10,8 +10,8 @@ If Bucket 6 (Anime Recreations) is drawn, or if --anime-recreation is passed,
 it draws 3 random real anime from different mechanic categories in
 buckets/anime-recreations/anime-bank.md and points to that bucket's workflow.
 If Bucket 7 (Anthology) is drawn, or if --anthology is passed, it picks one
-unused idea at random from buckets/anthology/ideas.json and marks that idea
-used in buckets/anthology/used.json so it is never picked again.
+unused idea at random from buckets/anthology/episodes.json and marks that idea
+used in buckets/anthology/used_episodes.json so it is never picked again.
 
 Usage (from anywhere):
     python3 scripts/draw_bucket.py                     # random bucket from 1-7
@@ -38,7 +38,7 @@ BUCKETS = {
     4: ("Relatable contrasts & comedy", "underdog vs absurd crowd, absurd status ladders, everyday chores turned extreme"),
     5: ("Goopie", "26-route public-source scan + 3-reviewer chatroom; workflow in buckets/goopie/START-HERE.md and buckets/goopie/WORKFLOW.md"),
     6: ("Anime Recreations", "real anime recreated as Roblox videos; bank in buckets/anime-recreations/anime-bank.md, workflow in buckets/anime-recreations/WORKFLOW.md"),
-    7: ("Anthology", "741 Roblox ideas from The Twilight Zone and Are You Afraid of the Dark?; pool in buckets/anthology/ideas.json, workflow in buckets/anthology/WORKFLOW.md"),
+    7: ("Anthology", "247 original episodes of The Twilight Zone and Are You Afraid of the Dark? (concept-first town rules); pool in buckets/anthology/episodes.json, workflow in buckets/anthology/WORKFLOW.md"),
 }
 
 # Matches taxonomy rows like: | 5b | Forbidden places | Zones that ... | original |
@@ -165,19 +165,23 @@ def print_anime_recreation(count: int, rng: random.Random) -> None:
 def print_anthology(seed) -> None:
     import importlib.util
 
-    picker_path = repo_root() / "buckets" / "anthology" / "pick_idea.py"
-    spec = importlib.util.spec_from_file_location("anthology_pick_idea", picker_path)
+    picker_path = repo_root() / "buckets" / "anthology" / "pick_episode.py"
+    spec = importlib.util.spec_from_file_location("anthology_pick_episode", picker_path)
     picker = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(picker)
     choice, left = picker.pick(seed)
     print("\nRun the Bucket 7 Anthology workflow: buckets/anthology/WORKFLOW.md")
     if choice is None:
-        print("No unused anthology ideas left. Do not reuse an idea.")
+        print("No unused anthology episodes left. Do not reuse an episode.")
         return
-    print("\nPicked one unused idea at random and marked it used:")
-    print(f"  {picker.format_topic(choice)}")
-    print(f"  {choice['id']} is now in buckets/anthology/used.json. Unused left: {left}")
-    print("\nDeliver this one topic in the ultra-short format and stop.")
+    print("\nPicked one unused episode at random and marked it used:")
+    print(picker.format_episode(choice))
+    print(f"  {choice['id']} is now in buckets/anthology/used_episodes.json. Unused left: {left}")
+    print("\nNow build the topic live (3 steps + 2 tests):")
+    print("  1. Strip the costume: drop the literal props, era, and character names.")
+    print("  2. Pull the core concept: find the coolest underlying idea.")
+    print("  3. Build a Public Town Rule: 'If this idea were an everyday law on the whole town, what is that ONE simple rule?'")
+    print("  Tests: must pass Tuesday Morning (everyone lives around it daily) and One-Clause Law (no plot beats or spoilers crammed in).")
 
 
 def main() -> None:
@@ -186,7 +190,7 @@ def main() -> None:
     forced.add_argument("--anime", action="store_true", help="force Bucket 1 (anime world concepts) and draw codes")
     forced.add_argument("--goopie", action="store_true", help="force Bucket 5 (Goopie 26-route public-source workflow)")
     forced.add_argument("--anime-recreation", action="store_true", help="force Bucket 6 (Anime Recreations) and draw real anime")
-    forced.add_argument("--anthology", action="store_true", help="force Bucket 7 (Anthology) and pick one unused idea, which is then marked used")
+    forced.add_argument("--anthology", action="store_true", help="force Bucket 7 (Anthology) and pick one unused episode, which is then marked used")
     parser.add_argument("--codes", type=int, default=3, help="how many taxonomy codes (Bucket 1) or anime (Bucket 6) to draw (default: 3)")
     parser.add_argument("--seed", type=int, default=None, help="random seed for a reproducible draw")
     args = parser.parse_args()

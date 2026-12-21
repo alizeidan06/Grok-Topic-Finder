@@ -12,7 +12,7 @@ Finds **one** striking opening concept. It draws an idea bucket at random from B
 - **Buckets 1–4:** it brainstorms 12–15 opening lines internally, filters them against the core rules, stress-tests the top 3, and returns a single **Concept Card**: the opening line, the catch, 3–5 "how life works here" glimpses, the hook shape, and story potential. No villain, twist, or plot is locked in, and the response ends after the Concept Card.
 - **Bucket 5 — Goopie:** it runs the dedicated Goopie workflow instead: a fresh public-source scan across 26 routes, an independent three-reviewer chatroom (with manual or solo fallbacks), a source progression check, and a one-topic selection. It returns only the **4-part winner brief**: Topic, Why it won, Where it came from, and How it progresses (idea level only).
 - **Bucket 6 — Anime Recreations:** it starts from an actual real anime and recreates its iconic Episode-1 premise or single-mechanic hook as a Roblox video. It draws 3 real anime from a 56-anime bank, filters them with the 1-Minute Roblox Filter, picks one, and chooses **Direct Roblox Recreation** or **Disguised Roblox-ified**, whichever fits that anime best. It returns an ultra-short topic (idea level only): the anime title with its Direct or Disguised tag, the one-line Roblox opening, and 1–2 short sentences of extra detail if needed. Unlike Bucket 1, which borrows an abstract world concept and invents a new rule, Bucket 6 recreates a real anime.
-- **Bucket 7 — Anthology:** it randomly picks one unused idea from 741 Roblox opening ideas adapted from all 247 original episodes of The Twilight Zone (1959–1964) and Are You Afraid of the Dark? (1992–2000), with 3 variations per episode. As soon as an idea is used, it is recorded in `buckets/anthology/used.json` and is never used again. It returns an ultra-short topic: the episode title with the show and episode number, and the one-line Roblox opening.
+- **Bucket 7 — Anthology:** it randomly picks one unused episode from all 247 original episodes of *The Twilight Zone* (1959–1964) and *Are You Afraid of the Dark?* (1992–2000), marks it used in `buckets/anthology/used_episodes.json` so it is never reused, strips away the literal plot/props to extract the coolest underlying concept, and turns that concept live into one dead-simple `"In this town / In this world..."` Roblox town rule that passes the Tuesday Morning Test (everyone lives around it daily) and the One-Clause Law Test (one visible rule, no plot beats or spoilers crammed in).
 
 ## Quick start
 
@@ -78,13 +78,13 @@ When Bucket 6 is drawn (`python3 scripts/draw_bucket.py --anime-recreation` forc
 4. Deliver ONE ultra-short topic: the anime title with its Direct or Disguised tag, the one-line Roblox opening, and 1–2 short sentences of extra detail if needed. No multi-bullet card.
 
 ### Bucket 7 — Anthology
-When Bucket 7 is drawn (`python3 scripts/draw_bucket.py --anthology` forces it), the script picks one unused idea at random from the 741 ideas in [buckets/anthology/ideas.json](buckets/anthology/ideas.json) and adds it to [buckets/anthology/used.json](buckets/anthology/used.json), so it is never picked again. Follow [buckets/anthology/WORKFLOW.md](buckets/anthology/WORKFLOW.md) and deliver that one idea:
+When Bucket 7 is drawn (`python3 scripts/draw_bucket.py --anthology` forces it), the script picks one unused idea at random from the 247 ideas in [buckets/anthology/episodes.json](buckets/anthology/episodes.json) and adds it to [buckets/anthology/used_episodes.json](buckets/anthology/used_episodes.json), so it is never picked again. Follow [buckets/anthology/WORKFLOW.md](buckets/anthology/WORKFLOW.md) and deliver that one idea:
 
 ```markdown
 **<Episode Title> (<Show>, S#E#):** "In this town / In this world, ..."
 ```
 
-Each of the 3 variations from an episode is its own idea. Check what remains with `python3 buckets/anthology/pick_idea.py status`.
+Each of the 3 variations from an episode is its own idea. Check what remains with `python3 buckets/anthology/pick_episode.py status`.
 
 ## Repository structure
 
@@ -111,10 +111,10 @@ Grok-Topic-Finder/
 │       └── anime-bank.md                     # 56 real anime in 8 mechanic categories
 │   └── anthology/                            # Bucket 7 — Anthology
 │       ├── WORKFLOW.md                       # random pick of one unused idea, never reused
-│       ├── pick_idea.py                      # picks an unused idea and marks it used
-│       ├── ideas.json                        # 741 ideas from The Twilight Zone and Are You Afraid of the Dark?
-│       ├── all_doable_roblox_topics.md       # the same 741 ideas, grouped by episode
-│       └── used.json                         # ideas already used
+│       ├── pick_episode.py                      # picks an unused idea and marks it used
+│       ├── episodes.json                        # 247 ideas from The Twilight Zone and Are You Afraid of the Dark?
+│       ├── all_doable_roblox_topics.md       # the same 247 ideas, grouped by episode
+│       └── used_episodes.json                         # ideas already used
 ├── data/
 │   ├── taxonomy.md                           # 43 world-concept subcategories (Bucket 1)
 │   ├── viral-20-analysis.md                  # analysis of viral Roblox Reels
