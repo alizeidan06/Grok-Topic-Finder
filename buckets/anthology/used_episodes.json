@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ep-034",
+    "show": "The Twilight Zone (1959–1964)",
+    "code": "S1E34",
+    "title": "The After Hours",
+    "used_at": "2026-12-21T00:00:00Z"
+  },
+  {
+    "id": "ep-063",
+    "show": "The Twilight Zone (1959–1964)",
+    "code": "S2E27",
+    "title": "The Mind and the Matter",
+    "used_at": "2026-12-21T00:00:00Z"
+  },
+  {
+    "id": "ep-148",
+    "show": "The Twilight Zone (1959–1964)",
+    "code": "S5E28",
+    "title": "Caesar and Me",
+    "used_at": "2026-12-21T00:00:00Z"
+  },
+  {
+    "id": "ep-171",
+    "show": "Are You Afraid of the Dark? (1992–2000)",
+    "code": "S2E2",
+    "title": "The Tale of the Midnight Madness",
+    "used_at": "2026-12-21T00:00:00Z"
+  },
+  {
+    "id": "ep-198",
+    "show": "Are You Afraid of the Dark? (1992–2000)",
+    "code": "S4E3",
+    "title": "The Tale of the Water Demons",
+    "used_at": "2026-12-21T00:00:00Z"
+  },
+  {
+    "id": "ep-232",
+    "show": "Are You Afraid of the Dark? (1992–2000)",
+    "code": "S6E11",
+    "title": "The Tale of Oblivion",
+    "used_at": "2026-12-21T00:00:00Z"
+  }
+]

@@ -1,45 +1,38 @@
-# Bucket 7 — Anthology: Workflow
+# Bucket 7 — Anthology (Concept-First Town Rules)
 
-Bucket 7 uses Roblox opening ideas adapted from episodes of **The Twilight Zone** (1959–1964) and **Are You Afraid of the Dark?** (1992–2000).
+Pool: all **247** original episodes of *The Twilight Zone* (1959–1964, 156 episodes) and *Are You Afraid of the Dark?* (1992–2000, 91 episodes), stored with full plot summaries in `episodes.json`.
 
-Ali's rule for this bucket: "for this bucket all we'll be doing is randomly picking which one to use, and as soon as we use it, we wont use it anymore."
+No episode is ever reused once drawn (`used_episodes.json` tracks used episode IDs with file locking).
 
-## The pool
+## How to run Bucket 7
 
-- `ideas.json` holds 741 ideas: 3 different variations for each of 247 original episodes, 156 from The Twilight Zone and 91 from Are You Afraid of the Dark?.
-- `all_doable_roblox_topics.md` is the same list, grouped by episode, for reading.
-- `used.json` records every idea that has already been used.
-- Each variation is its own idea. Using one variation does not remove the other variations from the same episode.
-
-## Steps
-
-1. When Bucket 7 is drawn at random, or when the creator asks for the Anthology bucket or Bucket 7, run:
-
+1. **Draw one unused episode:**
    ```bash
-   python3 buckets/anthology/pick_idea.py pick
+   python3 buckets/anthology/pick_episode.py
    ```
+   (Use `--peek` or `--peek N` for dry-run testing without marking episodes used; use `status` to check remaining counts.)
 
-   If the random bucket draw printed a Bucket 7 topic, that topic has already been picked and marked used. Use that topic and do not run the picker again.
+2. **Extract and rebuild live in 3 steps:**
+   - **Step 1 — Strip the costume:** Throw out the episode's literal props, era, setting, and character names (no hockey sticks, thrift-store dummies, 1950s diners, or spaceships).
+   - **Step 2 — Pull the core concept:** Identify the single coolest underlying human, social, or supernatural idea inside the episode.
+   - **Step 3 — Turn it into a Public Town Rule:** Ask: *"If this episode's core idea were enforced as a public, everyday law on the entire town, what would that ONE simple rule be?"*
 
-2. The picker chooses one idea at random from the ideas not listed in `used.json`.
-3. As soon as the idea is picked, the picker adds it to `used.json`, so it will never be picked again.
-4. Deliver that one idea in the ultra-short format below. Do not rank ideas, do not brainstorm replacements, and do not rewrite the picked line.
-5. Stop. Idea level only, no script.
+## Quality bar (non-negotiable)
 
-To see how many ideas remain, run `python3 buckets/anthology/pick_idea.py status`. To list used ideas, run `python3 buckets/anthology/pick_idea.py used`.
+Every Bucket 7 topic must pass both first-principles tests before you output it:
 
-If no unused ideas are left, say so instead of reusing one.
+1. **The Tuesday Morning Test:** Drop a camera into town at 9 AM on a random Tuesday. Can you immediately see everyday people living around this rule (at school, on the street, at home)? If it only triggers for one person in a rare scene (diving in a pool while crying, inviting a guest inside, putting on headphones alone), it is a **plot beat**, not a town rule—rewrite it until the whole town lives under it.
+2. **The One-Clause Law Test:** State **one public, visible law or mechanic**—never an `if X + condition Y -> secret twist Z` chain, and never cram the villain's secret or Act-2 twist into the opening line. Save the twist for the script; the opening line is just the clean surface everyone lives under.
 
-Three ideas given earlier are already marked used:
+Additional checks:
+- **No goofy cursed-object gimmicks:** Never build the rule around a random one-off prop ("a magic hockey stick", "a talking dummy", "a potion").
+- **Dead simple on one listen:** Clear in one sentence with instant 1–2 minute Roblox script potential.
+- **No recent twist repeats:** Avoid repeating the exact mechanic of recent topics.
 
-- The Tale of Oblivion, variation 1: "In this world, whatever you write down and erase with a magic eraser disappears from real life."
-- The Tale of the Midnight Madness, variation 1: "In this town, movie monsters can walk out of the screen into real life."
-- The After Hours, variation 1: "In this town, the store mannequins take turns living as real people for one month at a time."
-
-## Output format (ultra-short)
+## Output format
 
 ```markdown
 **<Episode Title> (<Show>, S#E#):** "In this town / In this world, ..."
 ```
 
-Nothing else.
+One optional short sentence of extra detail only if needed; never a long multi-bullet card. No scripts.
