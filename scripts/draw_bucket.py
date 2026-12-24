@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Random idea-bucket draw for Roblox Topic Finder (Grok Topic Finder).
 
-Draws one idea bucket at random from Buckets 1-7. If Bucket 1 (anime world
+Draws one idea bucket at random from Buckets 1-8. If Bucket 1 (anime world
 concepts) is drawn, or if --anime is passed, it also draws 3 random subcategory
 codes from data/taxonomy.md and prints each code, name and one-line definition.
 If Bucket 5 (Goopie) is drawn, or if --goopie is passed, it points to the
@@ -12,13 +12,18 @@ buckets/anime-recreations/anime-bank.md and points to that bucket's workflow.
 If Bucket 7 (Anthology) is drawn, or if --anthology is passed, it picks one
 unused idea at random from buckets/anthology/episodes.json and marks that idea
 used in buckets/anthology/used_episodes.json so it is never picked again.
+If Bucket 8 (Viral IG Story Breakdown) is drawn, or if --viral-ig is passed, it
+points to the Bucket 8 workflow in buckets/viral-ig/WORKFLOW.md and prints the
+current state (seed accounts, delivered Reels, 6-hour cache). It does not pick
+or record a Reel; the workflow does that after the breakdown is delivered.
 
 Usage (from anywhere):
-    python3 scripts/draw_bucket.py                     # random bucket from 1-7
+    python3 scripts/draw_bucket.py                     # random bucket from 1-8
     python3 scripts/draw_bucket.py --anime             # force Bucket 1 and draw 3 codes
     python3 scripts/draw_bucket.py --goopie            # force Bucket 5 (Goopie workflow)
     python3 scripts/draw_bucket.py --anime-recreation  # force Bucket 6 and draw 3 anime
     python3 scripts/draw_bucket.py --anthology         # force Bucket 7 and pick one unused anthology idea
+    python3 scripts/draw_bucket.py --viral-ig          # force Bucket 8 (Viral IG Story Breakdown)
     python3 scripts/draw_bucket.py --codes 5           # draw 5 codes (Bucket 1) or anime (Bucket 6)
     python3 scripts/draw_bucket.py --seed 42           # reproducible draw (for testing)
 
@@ -39,6 +44,7 @@ BUCKETS = {
     5: ("Goopie", "26-route public-source scan + 3-reviewer chatroom; workflow in buckets/goopie/START-HERE.md and buckets/goopie/WORKFLOW.md"),
     6: ("Anime Recreations", "real anime recreated as Roblox videos; bank in buckets/anime-recreations/anime-bank.md, workflow in buckets/anime-recreations/WORKFLOW.md"),
     7: ("Anthology", "247 original episodes of The Twilight Zone and Are You Afraid of the Dark? (concept-first town rules); pool in buckets/anthology/episodes.json, workflow in buckets/anthology/WORKFLOW.md"),
+    8: ("Viral IG Story Breakdown", "the #1 unused viral Roblox 'In this world' Instagram Reel from the last 48h (>= 300K views), broken down story-only; workflow in buckets/viral-ig/WORKFLOW.md"),
 }
 
 # Matches taxonomy rows like: | 5b | Forbidden places | Zones that ... | original |
@@ -184,6 +190,22 @@ def print_anthology(seed) -> None:
     print("  Tests: must pass Tuesday Morning (everyone lives around it daily) and One-Clause Law (no plot beats or spoilers crammed in).")
 
 
+def print_viral_ig() -> None:
+    import subprocess
+
+    tool = repo_root() / "buckets" / "viral-ig" / "manage_reels.py"
+    print("\nRun the Bucket 8 Viral IG Story Breakdown workflow: buckets/viral-ig/WORKFLOW.md")
+    print("  1. Check the 6-hour cache: python3 buckets/viral-ig/manage_reels.py cache-next")
+    print("  2. On a cache miss, scan the seed accounts on Instagram (<= 48h, >= 300K views, unused, true Roblox story),")
+    print("     cache the ranked results with manage_reels.py cache-set, and take the #1 Reel.")
+    print("  3. Download it with buckets/viral-ig/fetch_reel.sh <REEL_URL>, watch it, and extract the story only.")
+    print("  4. Record it with manage_reels.py record, delete the temp folder, and deliver the 8-section breakdown.")
+    if tool.is_file():
+        result = subprocess.run([sys.executable, str(tool), "status"], capture_output=True, text=True)
+        if result.returncode == 0 and result.stdout.strip():
+            print(f"\nCurrent state: {result.stdout.strip()}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Draw a random idea bucket for Roblox Topic Finder.")
     forced = parser.add_mutually_exclusive_group()
@@ -191,6 +213,7 @@ def main() -> None:
     forced.add_argument("--goopie", action="store_true", help="force Bucket 5 (Goopie 26-route public-source workflow)")
     forced.add_argument("--anime-recreation", action="store_true", help="force Bucket 6 (Anime Recreations) and draw real anime")
     forced.add_argument("--anthology", action="store_true", help="force Bucket 7 (Anthology) and pick one unused episode, which is then marked used")
+    forced.add_argument("--viral-ig", action="store_true", help="force Bucket 8 (Viral IG Story Breakdown)")
     parser.add_argument("--codes", type=int, default=3, help="how many taxonomy codes (Bucket 1) or anime (Bucket 6) to draw (default: 3)")
     parser.add_argument("--seed", type=int, default=None, help="random seed for a reproducible draw")
     args = parser.parse_args()
@@ -204,6 +227,8 @@ def main() -> None:
         bucket = 6
     elif args.anthology:
         bucket = 7
+    elif args.viral_ig:
+        bucket = 8
     else:
         bucket = rng.choice(sorted(BUCKETS))
     name, source = BUCKETS[bucket]
@@ -222,6 +247,8 @@ def main() -> None:
         print_anime_recreation(args.codes, rng)
     elif bucket == 7:
         print_anthology(args.seed)
+    elif bucket == 8:
+        print_viral_ig()
     else:
         print("\nBrainstorm 12-15 opening lines from this bucket, then filter down to ONE Concept Card.")
 
