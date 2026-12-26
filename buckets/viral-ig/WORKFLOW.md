@@ -1,6 +1,6 @@
 # Bucket 8 — Viral IG Story Breakdown
 
-Bucket 8 finds the **#1 most-viewed unused** Roblox "In this world / In this town" Instagram Reel posted in the last **48 hours** with at least **300,000 views**, watches the actual video, and delivers one clean, story-only breakdown of it: what the story is and what made it go viral.
+Bucket 8 finds the **#1 most-viewed unused** Roblox "In this world / In this town" Instagram Reel posted in the last **48 hours** with at least **300,000 views**, watches the actual video, and delivers one clean, story-only breakdown of it: strictly what you need to know to complete the story.
 
 It is a **breakdown bucket**, not a concept bucket. It does not invent a new topic, and it does not write a script.
 
@@ -85,7 +85,7 @@ Apply in this strict order and stop at the first step that finds at least one qu
 2. **Relax to 72 hours.** Keep >= 300,000 views, but set `T_cutoff = now_utc - 72h`. Source note: `Fallback: no unused Reel from the last 48h reached 300K views; used a Reel from the last 72h.`
 3. **Relax the view gate.** Back to `<= 48h`, but accept **>= 150,000 views**. Source note: `Fallback: no unused Reel from the last 48h reached 300K views; used a 150K+ Reel from the last 48h.`
 
-Cache fallback results with `cache-set` too, adding `"fallback": "<note>"` to each item so a later cache hit still carries the note. Always flag the fallback clearly in the **Source** section of the output. If even step 3 finds nothing, say so plainly instead of delivering an unqualified Reel.
+Cache fallback results with `cache-set` too, adding `"fallback": "<note>"` to each item so a later cache hit still carries the note. If a fallback was used, mention it in one short line above the breakdown. If even step 3 finds nothing, say so plainly instead of delivering an unqualified Reel.
 
 ---
 
@@ -107,16 +107,15 @@ Send `final_path` to the video-analysis tool (`watchVideo`) with the locked prom
 
 ```text
 Watch this Roblox "In this world" story video in full, including the narration, dialogue and on-screen captions.
-Report ONLY the story itself and why it works as a story. Use clear, simple language.
+Report ONLY the story details needed to complete the story. Use clear, simple language.
 
 Return these sections:
-1. Story in order: what happens from the first line to the last line, in plain sentences.
-2. Hook / Topic Rule: the world rule stated at the start (quote the opening line), and the immediate personal problem it creates for the main character.
-3. Underlying Substance: the core human or emotional truth underneath the story (for example being the outcast, a sacrifice that was misunderstood, love, loyalty).
-4. Characters & Roles: each character and their role in the story (hero, rival, trusted figure who turns out to be the villain, loyal friend, and so on).
-5. Conflict & Stakes: what the hero wants, what stands in the way, and what is lost if they fail.
-6. Retention Loops: the open questions the story raises that keep viewers watching, and when each one is answered.
-7. Story Blocks:
+1. Hook / Topic Rule: the world rule stated at the start (quote the opening line), and the immediate personal problem it creates for the main character.
+2. Underlying Substance: the core human or emotional truth underneath the story (for example being the outcast, a sacrifice that was misunderstood, love, loyalty).
+3. Characters & Roles: each character and their role in the story (hero, rival, trusted figure who turns out to be the villain, loyal friend, and so on).
+4. Conflict & Stakes: what the hero wants, what stands in the way, and what is lost if they fail.
+5. Retention Loops: the open questions the story raises that keep viewers watching, and when each one is answered.
+6. Story Blocks:
    - Setup
    - Planted Details (small lines or moments early on that matter later)
    - Escalation
@@ -124,7 +123,6 @@ Return these sections:
    - Peak / False Defeat (the moment the hero seems to have lost)
    - Payoff (how the planted details pay off)
    - Final Line (quote it)
-8. Why It Went Viral: 3-4 concrete reasons tied to specific story moments.
 
 Do NOT include: timestamps or time ranges, word counts, video length, script-writing instructions or advice on how to write or rewrite it, Roblox 3D visual, camera, animation, editing, music or production notes.
 ```
@@ -146,29 +144,25 @@ rm -rf <OUT_DIR>
 
 ## Stage 4: Locked output contract (what to send)
 
-Deliver **ONE** clean, simple, story-only breakdown message with exactly these 8 sections, in this order:
+Deliver **ONE** clean, simple, story-only breakdown message with exactly these 6 sections, in this order:
 
 ```markdown
-**1. Source**
-Link: <Reel URL> · Creator: @<handle> · Views: <views> · Published: <date>
-(Only if a fallback was used: Fallback: <fallback note>)
-
-**2. Hook / Topic Rule**
+**1. Hook / Topic Rule**
 <the opening world rule and the immediate personal problem>
 
-**3. Underlying Substance**
+**2. Underlying Substance**
 <the core human/emotional truth>
 
-**4. Characters & Roles**
+**3. Characters & Roles**
 <each character and their role>
 
-**5. Conflict & Stakes**
+**4. Conflict & Stakes**
 <what the hero wants, what stands in the way, what is at stake>
 
-**6. Retention Loops**
+**5. Retention Loops**
 <the open questions that keep viewers watching and how they are answered>
 
-**7. Story Blocks**
+**6. Story Blocks**
 - **Setup:** ...
 - **Planted Details:** ...
 - **Escalation:** ...
@@ -176,16 +170,15 @@ Link: <Reel URL> · Creator: @<handle> · Views: <views> · Published: <date>
 - **Peak & False Defeat:** ...
 - **Payoff:** ...
 - **Final Line:** "..."
-
-**8. Why It Went Viral**
-<3-4 concrete reasons>
 ```
 
 Strict negative constraints for the delivered message:
 
+- NO Source section.
+- NO Why It Went Viral section.
 - NO script-writing instructions or rewrite advice.
 - NO word counts.
 - NO timestamps or time ranges.
 - NO Roblox 3D visual, animation, camera, editing or production directions.
 
-Stop after section 8.
+Stop after section 6.

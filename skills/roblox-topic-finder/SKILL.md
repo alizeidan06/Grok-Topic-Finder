@@ -43,7 +43,7 @@ All paths below are relative to the repository root.
 - **Bucket 5 — Goopie:** a dedicated 26-route public-source scan + 3-reviewer chatroom workflow. Files: `buckets/goopie/START-HERE.md` (read first), `buckets/goopie/WORKFLOW.md`, and the recorded offline replay in `buckets/goopie/replay/`.
 - **Bucket 6 — Anime Recreations:** actual real anime recreated as 1–2 minute Roblox videos, using a mix of Direct Roblox Recreations and Disguised Roblox-ified recreations (whichever fits the specific anime best). Files: `buckets/anime-recreations/WORKFLOW.md` and the 56-anime bank `buckets/anime-recreations/anime-bank.md`. Unlike Bucket 1, which borrows an abstract world concept and invents a new rule, Bucket 6 recreates a real anime.
 - **Bucket 7 — Anthology:** 247 original episodes (concept-first town rules) adapted from the 247 original episodes of The Twilight Zone (1959–1964) and Are You Afraid of the Dark? (1992–2000), with 3 variations per episode. Files: `buckets/anthology/WORKFLOW.md`, the pool `buckets/anthology/episodes.json`, the readable list `buckets/anthology/all_doable_roblox_topics.md`, and the record of used ideas `buckets/anthology/used_episodes.json`. This bucket only picks one unused idea at random. As soon as an idea is used, it is recorded and is never used again.
-- **Bucket 8 — Viral IG Story Breakdown:** finds the #1 most-viewed unused Roblox "In this world / In this town" Instagram Reel posted in the last 48 hours with at least 300,000 views, watches the actual video, and delivers one clean, story-only breakdown: the story itself and what made it go viral. Files: `buckets/viral-ig/WORKFLOW.md`, `buckets/viral-ig/seed_accounts.json` (seed accounts), `buckets/viral-ig/used_reels.json` (Reels already delivered, never repeated), `buckets/viral-ig/queue.json` (6-hour scan cache), `buckets/viral-ig/manage_reels.py` (state tool), and `buckets/viral-ig/fetch_reel.sh` (download + 40 MB compression). Unlike Buckets 1–7, Bucket 8 does not produce a new opening concept; it breaks down a proven viral story.
+- **Bucket 8 — Viral IG Story Breakdown:** finds the #1 most-viewed unused Roblox "In this world / In this town" Instagram Reel posted in the last 48 hours with at least 300,000 views, watches the actual video, and delivers one clean, story-only breakdown: strictly what is needed to complete the story. Files: `buckets/viral-ig/WORKFLOW.md`, `buckets/viral-ig/seed_accounts.json` (seed accounts), `buckets/viral-ig/used_reels.json` (Reels already delivered, never repeated), `buckets/viral-ig/queue.json` (6-hour scan cache), `buckets/viral-ig/manage_reels.py` (state tool), and `buckets/viral-ig/fetch_reel.sh` (download + 40 MB compression). Unlike Buckets 1–7, Bucket 8 does not produce a new opening concept; it breaks down a proven viral story.
 
 ## Workflow
 1. **Draw:** Unless the creator specifies a vibe or bucket, pick a bucket at random with `python3 scripts/draw_bucket.py` (if Bucket 1 is drawn, the script prints 3 random codes; if Bucket 5 is drawn, the script points to the Goopie files; if Bucket 6 is drawn, the script prints 3 random real anime; if Bucket 7 is drawn, the script picks one unused Anthology idea and marks it used; if Bucket 8 is drawn, the script points to the Viral IG workflow and prints its current state). If the creator names Goopie or Bucket 5, use Bucket 5. If the creator names Anime Recreations or Bucket 6, use Bucket 6. If the creator names Anthology or Bucket 7, use Bucket 7. If the creator names Viral IG Story Breakdown, Viral IG, Bucket 8, or asks to break down the most viral recent Roblox "In this world" Instagram Reel, use Bucket 8.
@@ -89,16 +89,14 @@ Must pass the **Tuesday Morning Test** (everyone in town lives around it daily, 
 ## Output format (Bucket 8: Viral IG Story Breakdown — story only)
 
 ```markdown
-**1. Source** — link, @handle, views, publish date (plus a fallback note if a fallback was used)
-**2. Hook / Topic Rule**
-**3. Underlying Substance**
-**4. Characters & Roles**
-**5. Conflict & Stakes**
-**6. Retention Loops**
-**7. Story Blocks** — Setup, Planted Details, Escalation, Turning Point, Peak & False Defeat, Payoff, Final Line
-**8. Why It Went Viral** — 3–4 concrete reasons
+**1. Hook / Topic Rule**
+**2. Underlying Substance**
+**3. Characters & Roles**
+**4. Conflict & Stakes**
+**5. Retention Loops**
+**6. Story Blocks** — Setup, Planted Details, Escalation, Turning Point, Peak & False Defeat, Payoff, Final Line
 ```
 
-Use clear, simple language. Never include script-writing instructions, word counts, timestamps, or Roblox 3D visual/animation/production directions. See `buckets/viral-ig/WORKFLOW.md`.
+Use clear, simple language. Omit Source and Why It Went Viral, and never include script-writing instructions, word counts, timestamps, or Roblox 3D visual/animation/production directions. See `buckets/viral-ig/WORKFLOW.md`.
 
 End your response after the Concept Card (Buckets 1–4), the Goopie winner brief (Bucket 5), the ultra-short topic (Bucket 6), the ultra-short Anthology topic (Bucket 7), or the story-only Viral IG breakdown (Bucket 8). This workflow delivers opening concepts at the idea level only—no scripts (Bucket 8 delivers a story breakdown of a viral Reel, also with no script).
