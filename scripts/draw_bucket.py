@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Random idea-bucket draw for Roblox Topic Finder (Grok Topic Finder).
 
-Draws one idea bucket at random from Buckets 1-8. If Bucket 1 (anime world
+Draws one idea bucket at random from Buckets 1-9. If Bucket 1 (anime world
 concepts) is drawn, or if --anime is passed, it also draws 3 random subcategory
 codes from data/taxonomy.md and prints each code, name and one-line definition.
 If Bucket 5 (Goopie) is drawn, or if --goopie is passed, it points to the
@@ -16,14 +16,17 @@ If Bucket 8 (Viral IG Story Breakdown) is drawn, or if --viral-ig is passed, it
 points to the Bucket 8 workflow in buckets/viral-ig/WORKFLOW.md and prints the
 current state (seed accounts, delivered Reels, 6-hour cache). It does not pick
 or record a Reel; the workflow does that after the breakdown is delivered.
+If Bucket 9 (Grounded Ritual) is drawn, or if --grounded-ritual is passed, it
+points to the Bucket 9 workflow in buckets/grounded-ritual/WORKFLOW.md.
 
 Usage (from anywhere):
-    python3 scripts/draw_bucket.py                     # random bucket from 1-8
+    python3 scripts/draw_bucket.py                     # random bucket from 1-9
     python3 scripts/draw_bucket.py --anime             # force Bucket 1 and draw 3 codes
     python3 scripts/draw_bucket.py --goopie            # force Bucket 5 (Goopie workflow)
     python3 scripts/draw_bucket.py --anime-recreation  # force Bucket 6 and draw 3 anime
     python3 scripts/draw_bucket.py --anthology         # force Bucket 7 and pick one unused anthology idea
     python3 scripts/draw_bucket.py --viral-ig          # force Bucket 8 (Viral IG Story Breakdown)
+    python3 scripts/draw_bucket.py --grounded-ritual   # force Bucket 9 (Grounded Ritual)
     python3 scripts/draw_bucket.py --codes 5           # draw 5 codes (Bucket 1) or anime (Bucket 6)
     python3 scripts/draw_bucket.py --seed 42           # reproducible draw (for testing)
 
@@ -45,6 +48,7 @@ BUCKETS = {
     6: ("Anime Recreations", "real anime recreated as Roblox videos; bank in buckets/anime-recreations/anime-bank.md, workflow in buckets/anime-recreations/WORKFLOW.md"),
     7: ("Anthology", "247 original episodes of The Twilight Zone and Are You Afraid of the Dark? (concept-first town rules); pool in buckets/anthology/episodes.json, workflow in buckets/anthology/WORKFLOW.md"),
     8: ("Viral IG Story Breakdown", "the #1 unused viral Roblox 'In this world' Instagram Reel from the last 48h (>= 300K views), broken down story-only; workflow in buckets/viral-ig/WORKFLOW.md"),
+    9: ("Grounded Ritual", "zero-magic, real-life two-person rituals and catchphrases with a goal inversion; workflow in buckets/grounded-ritual/WORKFLOW.md"),
 }
 
 # Matches taxonomy rows like: | 5b | Forbidden places | Zones that ... | original |
@@ -206,6 +210,18 @@ def print_viral_ig() -> None:
             print(f"\nCurrent state: {result.stdout.strip()}")
 
 
+def print_grounded_ritual() -> None:
+    workflow = repo_root() / "buckets" / "grounded-ritual" / "WORKFLOW.md"
+    if not workflow.is_file():
+        sys.exit(f"Error: Bucket 9 workflow not found at {workflow}")
+    print("\nRun the Bucket 9 Grounded Ritual workflow: buckets/grounded-ritual/WORKFLOW.md")
+    print("  1. Brainstorm 8-12 weird, stubborn, real-life rituals or catchphrases between two people who care about each other.")
+    print("  2. Keep only concepts with all 4 locked ingredients in ONE single chain: the ritual hook,")
+    print("     a funny Act 1, a hidden human truth, and a goal inversion or mirror flip with a short closing echo.")
+    print("  3. Apply the kill-switch filters: single chain, no secret in line 1, zero magic or sci-fi, fresh pair and truth.")
+    print("  4. Deliver ONE winner as a title plus the 4-part card: Hook, Comedy Act 1, The Inversion, Closing Echo.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Draw a random idea bucket for Roblox Topic Finder.")
     forced = parser.add_mutually_exclusive_group()
@@ -214,6 +230,7 @@ def main() -> None:
     forced.add_argument("--anime-recreation", action="store_true", help="force Bucket 6 (Anime Recreations) and draw real anime")
     forced.add_argument("--anthology", action="store_true", help="force Bucket 7 (Anthology) and pick one unused episode, which is then marked used")
     forced.add_argument("--viral-ig", action="store_true", help="force Bucket 8 (Viral IG Story Breakdown)")
+    forced.add_argument("--grounded-ritual", action="store_true", help="force Bucket 9 (Grounded Ritual)")
     parser.add_argument("--codes", type=int, default=3, help="how many taxonomy codes (Bucket 1) or anime (Bucket 6) to draw (default: 3)")
     parser.add_argument("--seed", type=int, default=None, help="random seed for a reproducible draw")
     args = parser.parse_args()
@@ -229,6 +246,8 @@ def main() -> None:
         bucket = 7
     elif args.viral_ig:
         bucket = 8
+    elif args.grounded_ritual:
+        bucket = 9
     else:
         bucket = rng.choice(sorted(BUCKETS))
     name, source = BUCKETS[bucket]
@@ -249,6 +268,8 @@ def main() -> None:
         print_anthology(args.seed)
     elif bucket == 8:
         print_viral_ig()
+    elif bucket == 9:
+        print_grounded_ritual()
     else:
         print("\nBrainstorm 12-15 opening lines from this bucket, then filter down to ONE Concept Card.")
 

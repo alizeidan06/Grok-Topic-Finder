@@ -7,13 +7,14 @@ It delivers **opening concepts only**, at the idea level. It does **not** write 
 ## What it does
 
 **Roblox Topic Finder** ([skills/roblox-topic-finder/SKILL.md](skills/roblox-topic-finder/SKILL.md))
-Finds **one** striking opening concept. It draws an idea bucket at random from Buckets 1–8:
+Finds **one** striking opening concept. It draws an idea bucket at random from Buckets 1–9:
 
 - **Buckets 1–4:** it brainstorms 12–15 opening lines internally, filters them against the core rules, stress-tests the top 3, and returns a single **Concept Card**: the opening line, the catch, 3–5 "how life works here" glimpses, the hook shape, and story potential. No villain, twist, or plot is locked in, and the response ends after the Concept Card.
 - **Bucket 5 — Goopie:** it runs the dedicated Goopie workflow instead: a fresh public-source scan across 26 routes, an independent three-reviewer chatroom (with manual or solo fallbacks), a source progression check, and a one-topic selection. It returns only the **4-part winner brief**: Topic, Why it won, Where it came from, and How it progresses (idea level only).
 - **Bucket 6 — Anime Recreations:** it starts from an actual real anime and recreates its iconic Episode-1 premise or single-mechanic hook as a Roblox video. It draws 3 real anime from a 56-anime bank, filters them with the 1-Minute Roblox Filter, picks one, and chooses **Direct Roblox Recreation** or **Disguised Roblox-ified**, whichever fits that anime best. It returns an ultra-short topic (idea level only): the anime title with its Direct or Disguised tag, the one-line Roblox opening, and 1–2 short sentences of extra detail if needed. Unlike Bucket 1, which borrows an abstract world concept and invents a new rule, Bucket 6 recreates a real anime.
 - **Bucket 7 — Anthology:** it randomly picks one unused episode from all 247 original episodes of *The Twilight Zone* (1959–1964) and *Are You Afraid of the Dark?* (1992–2000), marks it used in `buckets/anthology/used_episodes.json` so it is never reused, strips away the literal plot/props to extract the coolest underlying concept, and turns that concept live into one dead-simple `"In this town / In this world..."` Roblox town rule that passes the Tuesday Morning Test (everyone lives around it daily) and the One-Clause Law Test (one visible rule, no plot beats or spoilers crammed in).
 - **Bucket 8 — Viral IG Story Breakdown:** it finds the #1 most-viewed unused Roblox `"In this world"` Reel posted in the last 48 hours with at least 300,000 views (checking a 6-hour scan cache first, then the seed accounts in `buckets/viral-ig/seed_accounts.json`), downloads and watches the actual video, logs the Reel in `buckets/viral-ig/used_reels.json` so it is never repeated, and returns one clean, story-only breakdown: Source, Hook / Topic Rule, Underlying Substance, Characters & Roles, Conflict & Stakes, Retention Loops, Story Blocks, and Why It Went Viral. No script-writing instructions, word counts, timestamps, or visual/production notes.
+- **Bucket 9 — Grounded Ritual:** it builds a zero-magic, zero-sci-fi, 100% real-world possible concept around a weird, stubborn, everyday two-person ritual or catchphrase between people who care about each other. It follows `buckets/grounded-ritual/WORKFLOW.md`: all 4 locked ingredients in one single chain (the ritual hook, a funny Act 1, a hidden human truth, and a goal inversion or mirror flip with a short closing echo), checked against the kill-switch filters. It returns one winner as a title plus a 4-part card: Hook, Comedy Act 1, The Inversion, and Closing Echo (idea level only). Unlike Buckets 1–7, it never opens with `"In this world..."`.
 
 ## Quick start
 
@@ -23,7 +24,7 @@ Finds **one** striking opening concept. It draws an idea bucket at random from B
    - Cursor: `.cursor/skills/`
    - Claude Code: `.claude/skills/`
    - Other agents: wherever your tool loads `SKILL.md` files.
-3. Ask for a topic, for example: *"Find me a Roblox topic idea."* The assistant runs the workflow and replies with one opening concept (a Concept Card for Buckets 1–4, the 4-part Goopie brief for Bucket 5, an ultra-short topic for Bucket 6, an ultra-short topic for Bucket 7, or a story-only breakdown for Bucket 8).
+3. Ask for a topic, for example: *"Find me a Roblox topic idea."* The assistant runs the workflow and replies with one opening concept (a Concept Card for Buckets 1–4, the 4-part Goopie brief for Bucket 5, an ultra-short topic for Bucket 6, an ultra-short topic for Bucket 7, a story-only breakdown for Bucket 8, or a Grounded Ritual card for Bucket 9).
 
 ### In any chat LLM (ChatGPT, Claude, Grok, Gemini, etc.)
 1. Paste the contents of `skills/roblox-topic-finder/SKILL.md` into the chat, plus the reference files it points to (`data/taxonomy.md`, `data/viral-20-analysis.md`, files in `data/topic-sources/`, and `buckets/`) if you want the model to use them.
@@ -33,16 +34,17 @@ Finds **one** striking opening concept. It draws an idea bucket at random from B
 The workflow picks its idea source at random so ideas don't all come from the same place:
 
 ```bash
-python3 scripts/draw_bucket.py                     # draws Bucket 1-8; Bucket 1 also draws 3 taxonomy codes, Bucket 6 draws 3 anime
+python3 scripts/draw_bucket.py                     # draws Bucket 1-9; Bucket 1 also draws 3 taxonomy codes, Bucket 6 draws 3 anime
 python3 scripts/draw_bucket.py --anime             # force Bucket 1 (anime world concepts) and draw 3 codes
 python3 scripts/draw_bucket.py --goopie            # force Bucket 5 (Goopie workflow)
 python3 scripts/draw_bucket.py --anime-recreation  # force Bucket 6 (Anime Recreations) and draw 3 anime
 python3 scripts/draw_bucket.py --anthology         # force Bucket 7 (Anthology), pick one unused idea and mark it used
 python3 scripts/draw_bucket.py --viral-ig          # force Bucket 8 (Viral IG Story Breakdown)
+python3 scripts/draw_bucket.py --grounded-ritual   # force Bucket 9 (Grounded Ritual)
 python3 scripts/draw_bucket.py --seed 42 # reproducible draw
 ```
 
-Requires Python 3.7+ and only the standard library. If you can't run scripts, just pick a bucket from 1 to 8 yourself.
+Requires Python 3.7+ and only the standard library. If you can't run scripts, just pick a bucket from 1 to 9 yourself.
 
 ## Idea buckets
 
@@ -56,6 +58,7 @@ Requires Python 3.7+ and only the standard library. If you can't run scripts, ju
 | 6 — Anime Recreations | [buckets/anime-recreations/](buckets/anime-recreations/) | Ultra-short topic |
 | 7 — Anthology | [buckets/anthology/](buckets/anthology/) | Ultra-short topic, one unused idea picked at random |
 | 8 — Viral IG Story Breakdown | [buckets/viral-ig/](buckets/viral-ig/) | Story-only breakdown of the top unused viral Roblox Instagram Reel (last 48h, 300K+ views) |
+| 9 — Grounded Ritual | [buckets/grounded-ritual/](buckets/grounded-ritual/) | Title + 4-part card (Hook, Comedy Act 1, The Inversion, Closing Echo) |
 
 ### Bucket 5 — Goopie
 When Bucket 5 is drawn (`python3 scripts/draw_bucket.py --goopie` forces it), the assistant follows the Goopie workflow instead of the Concept Card steps:
@@ -99,6 +102,14 @@ When Bucket 8 is drawn (`python3 scripts/draw_bucket.py --viral-ig` forces it), 
 
 Check the state with `python3 buckets/viral-ig/manage_reels.py status`.
 
+### Bucket 9 — Grounded Ritual
+When Bucket 9 is drawn (`python3 scripts/draw_bucket.py --grounded-ritual` forces it), the assistant follows [buckets/grounded-ritual/WORKFLOW.md](buckets/grounded-ritual/WORKFLOW.md):
+
+1. Brainstorm 8–12 weird, stubborn, real-life rituals or catchphrases between two people who care about each other.
+2. Keep only concepts with all 4 locked ingredients in ONE single chain: the ritual hook, a funny Act 1, a hidden human truth, and a goal inversion or mirror flip with a short closing echo.
+3. Apply the kill-switch filters: single chain, no secret in line 1, zero magic or sci-fi, and a fresh relationship pair and hidden truth.
+4. Deliver ONE winner as a title plus the 4-part card: Hook, Comedy Act 1, The Inversion, Closing Echo.
+
 ## Repository structure
 
 ```
@@ -106,9 +117,9 @@ Grok-Topic-Finder/
 ├── README.md
 ├── LICENSE
 ├── skills/
-│   └── roblox-topic-finder/SKILL.md          # one opening concept (Buckets 1-8)
+│   └── roblox-topic-finder/SKILL.md          # one opening concept (Buckets 1-9)
 ├── scripts/
-│   └── draw_bucket.py                        # random idea-bucket draw (1-8)
+│   └── draw_bucket.py                        # random idea-bucket draw (1-9)
 ├── buckets/
 │   ├── goopie/                               # Bucket 5 — Goopie workflow
 │   │   ├── START-HERE.md                     # how to launch a Goopie run or replay
@@ -135,6 +146,8 @@ Grok-Topic-Finder/
 │       ├── queue.json                        # 6-hour scan cache of ranked qualifying Reels
 │       ├── manage_reels.py                   # state tool: seeds, no-repeat log, cache
 │       └── fetch_reel.sh                     # downloads a Reel, compresses it if over 40 MB
+│   └── grounded-ritual/                      # Bucket 9 — Grounded Ritual
+│       └── WORKFLOW.md                       # zero-magic two-person rituals, 4 locked ingredients, 4-part card
 ├── data/
 │   ├── taxonomy.md                           # 43 world-concept subcategories (Bucket 1)
 │   ├── viral-20-analysis.md                  # analysis of viral Roblox Reels
