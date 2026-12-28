@@ -1,97 +1,85 @@
 # Anime Bank: Bucket 6 — Anime Recreations
 
-56 real anime with a strong Episode-1 hook, grouped into 8 mechanic categories (7 per category). Bucket 6 recreates the **actual anime** as a 1–2 minute Roblox "In this town / In this world" video. This is different from Bucket 1, which only borrows an abstract world-concept code and invents a brand-new rule.
+50 real anime with instantly visible mechanics, grouped into 6 visible mechanic categories. Each entry stores the anime's **Visible Core Mechanic**: what a 10-year-old sees in 1 second with the sound off. The Roblox angle points to the wider world, its main conflict, or a twist the world creates. Bucket 6 recreates the **actual anime** as a Roblox video. This is different from Bucket 1, which only borrows an abstract world-concept code and invents a brand-new rule.
 
 ## Entry format
 
 ```
-- **Title** [Direct | Disguised | Either]: 1-line iconic Episode-1 hook — *Roblox angle:* short phrase
+- **Title** [Direct | Disguised | Either]: visible core mechanic — *Roblox angle:* wider world, conflict, or twist
 ```
 
 The tag in brackets is the suggested adaptation style:
 
 - **Direct**: the anime's iconic look or setup is instantly recognizable, so keep it clearly visible (a Direct Roblox Recreation).
-- **Disguised**: the hook works best stripped of its anime names and reskinned into an everyday Roblox town or school (a Disguised Roblox-ified recreation).
+- **Disguised**: the world concept works best stripped of its anime names and reskinned into an everyday Roblox town or school (a Disguised Roblox-ified recreation).
 - **Either**: both styles work; pick whichever fits the specific video best.
 
-`scripts/draw_bucket.py` reads every line that starts with `- **` under a numbered `##` category heading. Keep this format when you add anime.
+`scripts/draw_bucket.py` reads every line that starts with `- **` under a numbered `##` category heading. Keep this format when you add anime. New entries must pass the Mute Test in [WORKFLOW.md](WORKFLOW.md).
 
-## 1. Cursed Objects & Deals
+## 1. Visible Powers & Curses
 
-- **Death Note** [Direct]: A student finds a notebook dropped by a bored god of death: anyone whose name is written in it dies. — *Roblox angle:* black notebook that makes named players vanish
-- **Future Diary** [Either]: Twelve people each get a phone diary that predicts the future, and the last one holding a diary becomes god. — *Roblox angle:* twelve kids, twelve glowing phones, one winner
-- **Noragami** [Disguised]: A broke god in a tracksuit does tiny odd jobs for 5 yen and dreams of having his own shrine. — *Roblox angle:* broke wish-granting helper taking 5-coin jobs around town
-- **Mieruko-chan** [Either]: A schoolgirl can suddenly see horrifying spirits everywhere, so she survives by pretending she can't see them. — *Roblox angle:* girl at school surrounded by spooky monsters nobody else notices
-- **Zom 100** [Either]: An overworked office worker is thrilled when a zombie outbreak frees him, and he starts a bucket list of 100 things to do before becoming a zombie. — *Roblox angle:* zombie day is the best day ever, bucket list in hand
-- **The Devil Is a Part-Timer!** [Direct]: The defeated Demon King escapes to modern Tokyo and ends up working part-time at a fast-food burger restaurant. — *Roblox angle:* horned demon king in a burger-joint uniform
-- **Hell Girl** [Disguised]: Anyone with a grudge can send a name to a mysterious midnight website, and a girl in a sailor uniform drags that person away. — *Roblox angle:* midnight website where you type a name and someone disappears
+- **My Hero Academia** [Either]: Most people are born with one visible superpower, from fire to floating, and licensed heroes use theirs to fight villains in public. — *Roblox angle:* society where being a hero is a celebrity job, and a powerless kid receives a power passed down through generations
+- **Jujutsu Kaisen** [Disguised]: People's fear and anger turn into monsters that only a few fighters can see and destroy. — *Roblox angle:* cursed monsters born from human emotions; a boy swallows a cursed object and shares his body with a powerful curse
+- **Hunter x Hunter** [Disguised]: A tiny group of licensed hunters can see and use a hidden life energy, and each develops a unique power with personal limits. — *Roblox angle:* hidden energy powers where giving up something or accepting a strict personal rule makes a power stronger
+- **Mieruko-chan** [Either]: Terrifying ghosts stand right beside ordinary people, and only one girl can see them; the ghosts notice her if she reacts. — *Roblox angle:* girl frozen in place while a monster looms over her classmates who see nothing
+- **Spy x Family** [Direct]: A mind-reading child sees other people's thoughts, while her spy father changes faces with disguises and her assassin mother fights with superhuman skill. — *Roblox angle:* family where every member hides a secret ability from the others
+- **Talentless Nana** [Either]: Students on an isolated island school each show a different superpower, and one powerless girl is secretly trying to eliminate them. — *Roblox angle:* island school of superpowered kids where the only powerless student hides her mission
+- **Mashle: Magic and Muscles** [Direct]: Everyone casts glowing spells with a wand, while one boy with no magic smashes through walls and flies by sheer muscle. — *Roblox angle:* magic society that shuts out people born without magic, and a muscle-only student who fakes every spell
+- **The Disastrous Life of Saiki K.** [Either]: A boy with two antenna-like hair clips reads minds, freezes time, and lifts objects without touching them, while pretending to be normal. — *Roblox angle:* all-powerful kid constantly hiding his powers just to live a normal life
+- **Mob Psycho 100** [Direct]: A quiet boy's emotion counter climbs toward 100%, and when it fills, his psychic power bursts out and lifts everything around him. — *Roblox angle:* emotion meter that turns feelings into visible psychic explosions
+- **Darker than Black** [Either]: People with superpowers must perform a strange, specific action every time they use a power, such as folding paper or eating a flower. — *Roblox angle:* powers with bizarre mandatory payments that can expose who used them
+- **The Law of Ueki** [Either]: Contestants turn ordinary trash into useful things, like a gum wrapper into a tree, and fight in a tournament to become the next god. — *Roblox angle:* tournament where every fighter has one absurd object-changing power
+- **Undead Unluck** [Either]: A girl's touch causes instant disaster, and a man who touches her survives because his body instantly repairs itself. — *Roblox angle:* two cursed touches that cancel each other out, between people who want opposite things
 
-## 2. Survival Traps & Walled Worlds
+## 2. Cursed Objects & Rules
 
-- **The Promised Neverland** [Direct]: Happy orphans in a perfect orphanage discover the house is a farm that raises children as food for monsters. — *Roblox angle:* perfect orphanage with a locked gate and a terrible secret
-- **Attack on Titan** [Direct]: Humanity lives inside giant walls to hide from man-eating giants, until a colossal giant kicks the gate in. — *Roblox angle:* town behind huge walls, giant foot smashing the gate
-- **Heavenly Delusion** [Either]: Two kids travel a ruined world full of monsters, while children live safely inside a walled facility with strange rules. — *Roblox angle:* safe walled school vs. monster-filled outside
-- **Made in Abyss** [Direct]: Explorers climb down a gigantic pit full of wonders, but climbing back up brings the deadly Curse of the Abyss. — *Roblox angle:* giant hole in the ground you can go down but not back up
-- **Dr. Stone** [Direct]: A mysterious light turns every human on Earth to stone, and thousands of years later a genius teen wakes up to rebuild civilization from scratch. — *Roblox angle:* everyone turned into stone statues, one kid wakes up
-- **School-Live!** [Either]: A cheerful schoolgirl describes her fun club life at school, but she is imagining it while the school is overrun by zombies. — *Roblox angle:* happy school club that slowly reveals the empty, ruined halls
-- **Astra Lost in Space** [Either]: A group of students on a school camping trip is suddenly thrown into deep space, 5,000 light-years from home, with no adults. — *Roblox angle:* school trip teleported into outer space
+- **Death Note** [Direct]: Writing a person's name in a black notebook makes that person drop dead, and the writer is followed by a monster only they can see. — *Roblox angle:* black notebook that makes named players vanish, and the fight over who gets to decide who deserves punishment
+- **Future Diary** [Either]: Twelve people carry glowing phones that show their own future, and only the last one alive becomes the new god. — *Roblox angle:* twelve kids with future-predicting phones, where changing the future changes what the phones show
+- **Hell Girl** [Disguised]: Someone types a name into a mysterious website at midnight, and a girl appears and drags that person into another world; the sender gets a mark on their chest. — *Roblox angle:* midnight revenge website where sending someone away puts a curse on the sender too
+- **One Piece** [Either]: Eating a strange fruit gives a permanent bizarre power, like a rubber body, but the eater can never swim again. — *Roblox angle:* world of islands separated by a dangerous sea, where eating a magic fruit trades the ability to swim for a wild power
+- **Chainsaw Man** [Disguised]: Monsters born from human fears make deals with people, trading years of life or body parts for power; a boy pulls a cord on his chest and grows chainsaws. — *Roblox angle:* deals with fear monsters, where every power costs the user something personal
+- **Spirited Away** [Direct]: Eating food in a spirit town turns people into pigs, and signing a contract takes away a worker's name. — *Roblox angle:* spirit bathhouse where losing your name means you can never go home
+- **Toilet-Bound Hanako-kun** [Direct]: Knocking three times on a school bathroom stall summons a ghost who grants a wish and takes something in return. — *Roblox angle:* school ghost wishes with a price, and seven school mysteries that keep the school in balance
+- **No Game No Life** [Either]: Every conflict is settled by a game, and the winner can take anything the loser agreed to bet, even a kingdom. — *Roblox angle:* world where fighting is forbidden and games decide who owns everything
+- **Darwin's Game** [Either]: Installing a mysterious phone app pulls people into real-life battles, gives each player a unique power, and eliminates losers. — *Roblox angle:* phone game that turns the real town into a battle arena
 
-## 3. Deadly Games & Absurd Rules
+## 3. World Barriers & Monsters
 
-- **Kaiji** [Disguised]: A broke young man drowning in debt is invited onto a ship where desperate people play high-stakes gambling games to win their freedom. — *Roblox angle:* ship full of games where losing costs everything
-- **Kakegurui** [Either]: At an elite academy, students' rank is decided by gambling, and losers become the winners' servants. — *Roblox angle:* school where card games decide who rules and who serves
-- **Darwin's Game** [Either]: A teen installs a mysterious phone game and is pulled into real-life battles where players get special powers and losers are eliminated. — *Roblox angle:* phone app that drags players into real battles
-- **Tomodachi Game** [Disguised]: A group of close friends is trapped in a game that tests their friendship with money and betrayal. — *Roblox angle:* friendship quiz game that turns best friends against each other
-- **Death Parade** [Either]: People who just died wake up in a mysterious bar and must play a game against a stranger while a calm bartender judges them. — *Roblox angle:* strange bar where newcomers must play a game to move on
-- **No Game No Life** [Either]: In a world where every conflict is settled by games, two genius gamer siblings are summoned and challenge the gods. — *Roblox angle:* world where every argument is settled by a game
-- **Assassination Classroom** [Direct]: A giant yellow octopus-like creature that blew up the moon becomes a middle-school teacher, and his class is ordered to take him down before graduation. — *Roblox angle:* yellow octopus teacher, class of students with toy weapons
+- **The Promised Neverland** [Direct]: Happy children live in a perfect walled orphanage, with numbers tattooed on their necks; children who are 'adopted' are shipped out as food for monsters. — *Roblox angle:* perfect orphanage hiding a farm, where the smartest kids must escape with everyone else
+- **Attack on Titan** [Direct]: Humans live behind three giant walls while huge man-eating giants roam outside; some humans can turn into giants themselves. — *Roblox angle:* town behind huge walls, where the giants turn out to be transformed humans
+- **Heavenly Delusion** [Either]: Survivors cross a ruined world full of monsters, while children live inside a clean, sealed facility whose adults hide what is outside. — *Roblox angle:* safe sealed facility and monster-filled outside world that are secretly connected
+- **Made in Abyss** [Direct]: A town sits on the edge of a gigantic pit full of treasures and creatures; going down is easy, but climbing back up makes the body sick or worse. — *Roblox angle:* giant hole you can descend into but suffer to climb out of
+- **Demon Slayer** [Either]: Demons hunt humans at night and burn in sunlight; demon hunters use special breathing moves and swords to cut off their heads. — *Roblox angle:* night demons, sunlight as the safe boundary, and a boy protecting a sister who became a demon herself
+- **Kaiju No. 8** [Either]: Giant monsters attack cities, and a cleanup worker who disposes of their remains swallows a tiny creature and turns into a monster himself. — *Roblox angle:* monster cleanup crew, where the lowest worker secretly becomes the strongest monster
+- **Assassination Classroom** [Direct]: A giant yellow octopus teacher who blew up part of the moon teaches a class that must defeat him before graduation. — *Roblox angle:* yellow octopus teacher who loves his students even though they must eliminate him
+- **Zom 100** [Either]: A zombie outbreak turns ordinary people into shuffling zombies, and survivors must avoid being bitten. — *Roblox angle:* zombie outbreak that frees people from miserable routines
+- **Astra Lost in Space** [Either]: A school group is teleported to deep space and must hop from planet to planet to get home, while one of them secretly caused it. — *Roblox angle:* stranded school trip where one classmate is a hidden saboteur
+- **Shadows House** [Either]: Faceless shadow nobles live in a huge mansion, and each shadow is paired with a human child who acts as that shadow's face in public. — *Roblox angle:* mansion where shadow masters and their human partners depend on each other and hide a dark secret
 
-## 4. Time Loops & Second Chances
+## 4. Transformations & Level Systems
 
-- **Erased** [Either]: A young man who can jump back in time moments before a disaster is sent back to his childhood to stop a tragedy involving his classmates. — *Roblox angle:* grown-up wakes up back in elementary school to fix the past
-- **Re:Zero** [Direct]: A teen is suddenly transported to another world and discovers that every time he dies, he returns to a saved moment. — *Roblox angle:* respawn point that rewinds the day
-- **Summer Time Rendering** [Either]: A teen returns to his island hometown for a funeral and gets trapped in a time loop as mysterious copies of the islanders appear. — *Roblox angle:* island town that keeps repeating the same summer day
-- **Steins;Gate** [Either]: A self-proclaimed mad scientist accidentally builds a microwave that can send text messages to the past. — *Roblox angle:* microwave that texts the past
-- **Tokyo Revengers** [Either]: A loser adult shakes hands with a boy and is sent 12 years into the past, back to his middle-school days, to change the future. — *Roblox angle:* handshake that sends you back to middle school
-- **Link Click** [Either]: Two friends run a photo shop, and one of them can dive into a photo to live as the person in it for 12 hours. — *Roblox angle:* jumping inside photographs
-- **Orange** [Disguised]: A high school girl receives a letter from her 26-year-old future self asking her to save a new classmate. — *Roblox angle:* letter from your future self in your locker
+- **Solo Leveling** [Direct]: Glowing portals open into monster dungeons; hunters are ranked by power, and only one weak hunter sees a secret screen that lets him level up. — *Roblox angle:* world where monster portals open without warning, and the weakest hunter secretly gains the power to raise an army of shadows
+- **Parasyte** [Direct]: Alien creatures take over human heads and split open into blades and mouths; one alien gets stuck in a boy's right hand, which grows eyes and talks. — *Roblox angle:* talking right hand, and aliens hiding among humans
+- **Inuyashiki** [Either]: Two dying people are rebuilt by aliens as nearly identical super robots; one uses the power to save people and the other to destroy. — *Roblox angle:* two people given the same robot powers who choose opposite paths
+- **Charlotte** [Either]: Teenagers suddenly develop one strange power, and one boy can jump into another person's body for five seconds. — *Roblox angle:* short body-jumping power, and a secret about where these powers come from
+- **Dandadan** [Either]: Ghosts possess people and aliens abduct them; a girl uses spirit powers while a boy transforms into a fast, cursed version of himself. — *Roblox angle:* ghosts and aliens both real, with transformations that come with a cost
+- **The Devil Is a Part-Timer!** [Direct]: A horned demon king loses almost all of his magic in the human world and has to work an ordinary job to survive. — *Roblox angle:* demon king and the hero who chased him, both stuck working ordinary jobs
+- **Dr. Stone** [Direct]: A mysterious light turns every human into a stone statue; people wake up thousands of years later and must rebuild everything from scratch. — *Roblox angle:* world of stone statues where science brings people back
 
-## 5. Hidden Identities & Secret Lives
+## 5. Time, Memory & Rewinds
 
-- **Spy x Family** [Direct]: A spy must build a fake family for a mission, not knowing his new wife is an assassin and his adopted daughter can read minds. — *Roblox angle:* perfect family where everyone hides a secret
-- **Parasyte** [Direct]: Alien parasites invade Earth and take over human brains, but one lands in a teen's right hand, and the hand talks back. — *Roblox angle:* talking right hand with eyes
-- **Talentless Nana** [Either]: On an island school for teens with superpowers, a new girl with no powers is secretly sent to eliminate the others. — *Roblox angle:* powerless new student hiding a secret mission
-- **Oshi no Ko** [Disguised]: A doctor and his patient are reborn as the twin babies of their favorite idol and grow up inside the entertainment world. — *Roblox angle:* grown-ups reborn as babies of a famous star
-- **Kaguya-sama: Love Is War** [Disguised]: The student council president and vice president both like each other, but each refuses to confess first because whoever confesses loses. — *Roblox angle:* school where confessing first means losing
-- **Mashle: Magic and Muscles** [Direct]: In a world where everyone uses magic, a boy born without any magic gets into a magic school using only his muscles. — *Roblox angle:* magic school student who only uses muscles
-- **The Disastrous Life of Saiki K.** [Either]: A high school boy born with overwhelming psychic powers only wants a quiet, normal life, so he hides them from everyone. — *Roblox angle:* kid hiding superpowers just to be normal
+- **Erased** [Either]: Just before a disaster, a person is yanked back in time a few moments; once, he is sent back years into his childhood. — *Roblox angle:* sudden time rewind to prevent a disaster nobody else remembers
+- **Re:Zero** [Direct]: Every time a boy dies, the world rewinds to an earlier saved moment, and only he remembers what happened. — *Roblox angle:* secret respawn that only one person remembers, and he cannot tell anyone
+- **Summer Time Rendering** [Either]: Shadow creatures copy people on an island and replace them, while one boy loops back through the same days when he dies. — *Roblox angle:* island where shadow copies secretly replace the residents
+- **Steins;Gate** [Either]: A microwave sends text messages into the past, and each message rewrites the present world; only one person remembers the old version. — *Roblox angle:* microwave that changes the past and erases everyone's memory except one person's
+- **Tokyo Revengers** [Either]: A handshake sends an adult back into his middle-school body, and changing the past changes who is alive in the future. — *Roblox angle:* handshake time travel where saving one person can endanger another
+- **Link Click** [Either]: A clap sends one friend into a photograph, where he lives as a person in that photo for 12 hours; he is forbidden to change the past. — *Roblox angle:* jumping inside photographs without being allowed to change anything
 
-## 6. Strange Powers With a Catch
+## 6. Everyday Worlds Turned Extreme
 
-- **Mob Psycho 100** [Direct]: A quiet middle schooler with enormous psychic powers works for a fake psychic, and when his emotions hit 100%, his power explodes. — *Roblox angle:* quiet kid with a meter that fills to 100%
-- **Solo Leveling** [Direct]: The weakest hunter in the world, who almost dies in every dungeon, is chosen by a mysterious system that lets only him level up. — *Roblox angle:* weakest player gets a secret level-up screen
-- **Charlotte** [Either]: A teen uses short-term possession powers to cheat at school, until he is found out and sent to a school for kids with special abilities. — *Roblox angle:* kid secretly borrowing other people's bodies
-- **Darker than Black** [Either]: People with superpowers must pay a strange price every time they use them, like folding origami or eating a flower. — *Roblox angle:* every power comes with a weird payment
-- **Inuyashiki** [Either]: An old man dying of illness is rebuilt as a machine by aliens and gains incredible powers, which he uses to help people. — *Roblox angle:* grandpa turned into a super robot
-- **The Law of Ueki** [Either]: Middle schoolers are given bizarre powers that turn trash into something useful, and they battle in a tournament to become God. — *Roblox angle:* turning trash into trees and weapons
-- **Undead Unluck** [Either]: A girl whose touch brings terrible bad luck meets a man who can't die, and together they are hunted for their powers. — *Roblox angle:* girl nobody can touch plus a guy who can't be hurt
-
-## 7. Everyday Life Turned Extreme
-
-- **Cells at Work!** [Direct]: Inside the human body, red blood cells deliver oxygen while white blood cells fight invading germs like soldiers. — *Roblox angle:* the body as a busy city of tiny workers
-- **Delicious in Dungeon** [Direct]: Adventurers who run out of food deep in a dungeon start cooking and eating the monsters they defeat. — *Roblox angle:* cooking monsters in a dungeon kitchen
-- **Food Wars!** [Direct]: At an elite cooking academy, students settle everything with cooking battles, and losers are expelled. — *Roblox angle:* cooking battles where losing means leaving school
-- **Campfire Cooking in Another World with My Absurd Skill** [Disguised]: A man summoned to another world gets a useless-looking skill, Online Supermarket, and becomes famous for his cooking. — *Roblox angle:* shopping-cart skill that orders food from another world
-- **The Way of the Househusband** [Disguised]: A feared gang boss retires and becomes a full-time househusband, doing chores with terrifying intensity. — *Roblox angle:* scary tough guy doing laundry and baking
-- **Sakamoto Days** [Disguised]: The greatest hitman retires, gets married, gains weight, and runs a neighborhood convenience store, but old enemies keep coming. — *Roblox angle:* chubby shop owner who is secretly a legend
-- **Blue Lock** [Direct]: 300 of Japan's best young strikers are locked in a facility where only the top egoist striker survives and everyone else loses their soccer career. — *Roblox angle:* soccer prison where players get eliminated one by one
-
-## 8. Mysterious Rooms, Trains & Rules
-
-- **Spirited Away** [Direct]: A girl wanders into a mysterious spirit town, her parents are turned into pigs, and she must work in a bathhouse for spirits to save them. — *Roblox angle:* spirit bathhouse and parents turned into pigs
-- **Mushishi** [Disguised]: A traveling healer studies mushi, strange invisible life forms that cause eerie things to happen to villagers. — *Roblox angle:* traveling helper fixing weird invisible troubles in town
-- **Dandadan** [Either]: A girl who believes in ghosts and a boy who believes in aliens make a bet, and both turn out to be right. — *Roblox angle:* ghost kid vs. alien kid, both proven right
-- **Toilet-Bound Hanako-kun** [Direct]: At school, knocking three times on the third stall of the girls' bathroom summons Hanako-san, a ghost who grants wishes. — *Roblox angle:* three knocks on the school bathroom door
-- **The Tatami Galaxy** [Either]: A college student keeps reliving the same two years, joining a different club each time, searching for the perfect college life. — *Roblox angle:* reliving school years, one club at a time
-- **Shadows House** [Either]: Faceless shadow children live in a huge mansion and work as the living shadows of masked noble dolls. — *Roblox angle:* faceless shadow kids serving doll masters
-- **Wonder Egg Priority** [Either]: Grieving girls buy mysterious eggs from a dream world, and each egg hatches someone they must protect in a dream battle. — *Roblox angle:* eggs that hatch someone to protect
+- **Cells at Work!** [Direct]: Inside a human body, tiny worker cells carry oxygen, fight invading germs, and repair injuries like the citizens of a city. — *Roblox angle:* the body as a busy city where every citizen has one job
+- **Delicious in Dungeon** [Direct]: Adventurers cook and eat the monsters inside a dungeon, and a dragon has swallowed one of their friends. — *Roblox angle:* dungeon where monsters are food and a hidden ruler grants wishes at a price
+- **Food Wars!** [Direct]: At an elite cooking school, students settle disputes with cooking battles, and the loser can be expelled. — *Roblox angle:* cooking school where every conflict is decided by a cooking duel
+- **Campfire Cooking in Another World with My Absurd Skill** [Disguised]: A man in a fantasy world opens a floating shopping screen and orders modern groceries; monsters become loyal friends after eating his food. — *Roblox angle:* floating grocery store in a fantasy world, where good food tames terrifying monsters
+- **Sakamoto Days** [Disguised]: A retired legendary fighter runs a quiet convenience store and turns ordinary store items into weapons when old enemies appear. — *Roblox angle:* chubby shop owner protecting his family in a world where hired fighters are an everyday business
+- **Blue Lock** [Direct]: Hundreds of young soccer players are locked in a training facility, and losing matches sends players home and ends their soccer careers. — *Roblox angle:* locked soccer facility where only the most selfish striker can survive
