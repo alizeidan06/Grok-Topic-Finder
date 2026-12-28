@@ -108,6 +108,7 @@ Send `final_path` to the video-analysis tool (`watchVideo`) with the locked prom
 ```text
 Watch this Roblox "In this world" story video in full, including the narration, dialogue and on-screen captions.
 Report ONLY the story details needed to complete the story. Use clear, simple language.
+Plain-English / No Unexplained Jargon: Always translate any niche terms, slang, or domain jargon from the video (for example, orchestra terms like "first chair" / "no chair" → "#1 ranked musician" / "completely unranked") into dead-simple plain English (or explain it in 3–5 words on first mention) so nothing in the breakdown is ever confusing.
 
 Return these sections:
 1. Hook / Topic Rule: the world rule stated at the start (quote the opening line), and the immediate personal problem it creates for the main character.
@@ -171,6 +172,10 @@ Deliver **ONE** clean, simple, story-only breakdown message with exactly these 6
 - **Payoff:** ...
 - **Final Line:** "..."
 ```
+
+Language rule for the delivered message:
+
+- **Plain-English / No Unexplained Jargon:** Always translate any niche terms, slang, or domain jargon from the video (for example, orchestra terms like "first chair" / "no chair" → "#1 ranked musician" / "completely unranked") into dead-simple plain English (or explain it in 3–5 words on first mention) so nothing in the breakdown is ever confusing.
 
 Strict negative constraints for the delivered message:
 
