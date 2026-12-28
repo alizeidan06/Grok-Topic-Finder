@@ -4,7 +4,7 @@ description: >-
   Use when generating a viral Roblox "In this town / In this world" opening
   concept across the 6 active buckets: Bucket 1 (anime world-concept
   subcategories), Bucket 4 (relatable contrasts & comedy), the Goopie
-  26-route public-source workflow in Bucket 5, real Anime Recreations in
+  5-source story miner in Bucket 5, real Anime Recreations in
   Bucket 6, the Viral IG Story Breakdown of the top viral Roblox Instagram
   Reel in Bucket 8, and the zero-magic Grounded Ritual lane in Bucket 9;
   idea level only—no scripts).
@@ -39,16 +39,16 @@ The active buckets are **1, 4, 5, 6, 8 and 9**; their numbers are kept as they a
 All paths below are relative to the repository root.
 - **Bucket 1 — Anime world-concept subcategories (43 codes):** `data/taxonomy.md` and the source notes in `data/topic-sources/` (`anime-concept-bank.md`, `anime-top10.md`, `anime-viral-concepts.md`, `everyday-ideas-43.md`).
 - **Bucket 4 — Relatable contrasts & comedy:** mundane underdog vs absurd crowd ("everyone is at the party while I..."), absurd status ladders, everyday chores turned extreme.
-- **Bucket 5 — Goopie:** a dedicated 26-route public-source scan + 3-reviewer chatroom workflow. Files: `buckets/goopie/START-HERE.md` (read first), `buckets/goopie/WORKFLOW.md`, and the recorded offline replay in `buckets/goopie/replay/`.
-- **Bucket 6 — Anime Recreations:** actual real anime recreated as 1–2 minute Roblox videos, using a mix of Direct Roblox Recreations and Disguised Roblox-ified recreations (whichever fits the specific anime best). Files: `buckets/anime-recreations/WORKFLOW.md` and the 56-anime bank `buckets/anime-recreations/anime-bank.md`. Unlike Bucket 1, which borrows an abstract world concept and invents a new rule, Bucket 6 recreates a real anime.
+- **Bucket 5 — Goopie:** a 5-source story miner using only strange real history and lost jobs, folklore and local customs, weird documented true events, urban legends and folk horror, and viral human stories and confessions. Goopie and SensBlox are style inspiration only, never idea sources. Files: `buckets/goopie/START-HERE.md` (read first) and `buckets/goopie/WORKFLOW.md`.
+- **Bucket 6 — Anime Recreations:** actual real anime whose worlds are recreated as 1–2 minute Roblox videos, using a mix of Direct Roblox Recreations and Disguised Roblox-ified recreations (whichever fits the specific anime best). Files: `buckets/anime-recreations/WORKFLOW.md` and the 50-anime bank `buckets/anime-recreations/anime-bank.md`. Unlike Bucket 1, which borrows an abstract world concept and invents a new rule, Bucket 6 recreates a real anime's world concept, main conflict, and twists, never a summary of its first episode.
 - **Bucket 8 — Viral IG Story Breakdown:** finds the #1 most-viewed unused Roblox "In this world / In this town" Instagram Reel posted in the last 48 hours with at least 300,000 views, watches the actual video, and delivers one clean, story-only breakdown: strictly what is needed to complete the story. Files: `buckets/viral-ig/WORKFLOW.md`, `buckets/viral-ig/seed_accounts.json` (seed accounts), `buckets/viral-ig/used_reels.json` (Reels already delivered, never repeated), `buckets/viral-ig/queue.json` (6-hour scan cache), `buckets/viral-ig/manage_reels.py` (state tool), and `buckets/viral-ig/fetch_reel.sh` (download + 40 MB compression). Unlike the concept buckets, Bucket 8 does not produce a new opening concept; it breaks down a proven viral story.
 - **Bucket 9 — Grounded Ritual:** zero-magic, zero-sci-fi, 100% real-world possible concepts built around a weird, stubborn, everyday two-person ritual or catchphrase between people who care about each other (a funny Act 1, a hidden human truth, and a goal inversion or mirror flip with a short closing echo). File: `buckets/grounded-ritual/WORKFLOW.md`. Unlike Buckets 1, 4, 5 and 6, it never opens with `"In this world..."` and never uses a superpower or supernatural mechanic.
 
 ## Workflow
 1. **Draw:** Unless the creator specifies a vibe or bucket, pick a bucket at random with `python3 scripts/draw_bucket.py` (if Bucket 1 is drawn, the script prints 3 random codes; if Bucket 5 is drawn, the script points to the Goopie files; if Bucket 6 is drawn, the script prints 3 random real anime; if Bucket 8 is drawn, the script points to the Viral IG workflow and prints its current state; if Bucket 9 is drawn, the script points to the Grounded Ritual workflow). If the creator names Goopie or Bucket 5, use Bucket 5. If the creator names Anime Recreations or Bucket 6, use Bucket 6. If the creator names Viral IG Story Breakdown, Viral IG, Bucket 8, or asks to break down the most viral recent Roblox "In this world" Instagram Reel, use Bucket 8. If the creator names Grounded Ritual, Bucket 9, zero-magic, real-life ritual, catchphrase flip, or "purple rice", use Bucket 9.
 2. **Branch on the bucket:**
-   - **Bucket 5 (Goopie) drawn or requested:** read `buckets/goopie/START-HERE.md` and `buckets/goopie/WORKFLOW.md` and run that exact workflow: the fresh 26-route public-source scan, then the independent 3-reviewer chatroom (or the manual chatroom / solo fallback described in `START-HERE.md` if you cannot open other chats), the source progression check, and the one-topic selection. Deliver **only the 4-part winner brief** defined in `buckets/goopie/WORKFLOW.md`: **Topic**, **Why it won**, **Where it came from**, **How it progresses** (two or three beats). Keep it at the idea level, keep the research ledger in your work notes, and stop after the brief. To check the recorded Grocery Train run offline, run `python3 buckets/goopie/replay/verify_replay.py`.
-   - **Bucket 6 (Anime Recreations) drawn or requested:** read `buckets/anime-recreations/WORKFLOW.md` and use the 3 anime candidates the script drew from `buckets/anime-recreations/anime-bank.md` (optionally add a live trending pick from AniList or MyAnimeList). Apply the 1-Minute Roblox Filter, pick ONE real anime, choose **Direct Roblox Recreation** or **Disguised Roblox-ified** internally (whichever fits that anime best), and deliver **ONE ultra-short topic** in the Bucket 6 format below: the anime title with its Direct or Disguised tag, the one-sentence Roblox opening line, and at most 1–2 short sentences of extra detail only if needed. No multi-bullet card, no scene list, no style explanation. Keep it at the idea level and stop after the topic.
+   - **Bucket 5 (Goopie) drawn or requested:** read `buckets/goopie/START-HERE.md` and `buckets/goopie/WORKFLOW.md` and run that exact workflow: a fresh public-source scan across all 5 story sources (2 verified items each), turning each item into a simple story concept, then the 7 Pass/Fail Story Gates. Keep only candidates that pass every gate; hard kill any grind loop (train, earn, upgrade, buy better tool, get rarer reward). No points scoring and no upgrade progression check. Deliver **only Concept and Hidden tension** for one winner. Keep source URLs and gate results in your work notes unless asked, keep it at the idea level, and stop.
+   - **Bucket 6 (Anime Recreations) drawn or requested:** read `buckets/anime-recreations/WORKFLOW.md` and use the 3 anime candidates the script drew from `buckets/anime-recreations/anime-bank.md` (optionally add a live trending pick from AniList or MyAnimeList). Apply the **Mute Test** first to every candidate, including live picks: the core rule must be physically visible in 1 second with the sound off; automatically reject psychological voting games, debt or gambling, romance mind games, showbiz drama, and talk-only mysteries. Apply the rest of the 1-Minute Roblox Filter, pick ONE real anime, and choose **Direct Roblox Recreation** or **Disguised Roblox-ified** internally (whichever fits that anime best). Understand the whole world, its main conflict, and the twists or creative storylines its world-building generates; never summarize Episode 1. Deliver **ONE Concept Brief** in the Bucket 6 format below. Bucket 6's own format overrides the general opening-line rules and the general rule against including a twist. Keep it at the idea level and stop after the brief.
    - **Bucket 8 (Viral IG Story Breakdown) drawn or requested:** read `buckets/viral-ig/WORKFLOW.md` and run its four stages exactly: (1) check the 6-hour cache with `python3 buckets/viral-ig/manage_reels.py cache-next`; (2) on a cache miss, scan the seed accounts on Instagram in a signed-in browser for Reels posted within 48 hours (verify the exact `<time datetime>`, never "2d ago" labels) with at least 300,000 views, in true Roblox "In this world" story format, and not in `used_reels.json`, cache the ranked list with `manage_reels.py cache-set`, and take the #1 Reel (fallback ladder if none qualify: Instagram search for new accounts, then 72h at 300K, then 48h at 150K, always flagged); (3) download it with `buckets/viral-ig/fetch_reel.sh <REEL_URL>`, watch `final_path` with the locked story-only extraction prompt, record it with `manage_reels.py record`, and delete the temp folder; (4) deliver ONE story-only breakdown in the Bucket 8 format below and stop. Never include script-writing instructions, word counts, timestamps, or Roblox 3D visual/animation/production directions. Always translate any niche terms, slang, or domain jargon from the video into dead-simple plain English (or explain it in 3–5 words on first mention) so nothing in the breakdown is ever confusing.
    - **Bucket 9 (Grounded Ritual) drawn or requested:** read `buckets/grounded-ritual/WORKFLOW.md` and follow it: brainstorm 8–12 weird, stubborn, real-life rituals or catchphrases between two people who care about each other; keep only concepts with all 4 locked ingredients in ONE single chain (the ritual hook, a funny or annoying Act 1, a hidden human truth, and a goal inversion or mirror flip with a short closing echo); apply the kill-switch filters (single chain, no secret given away in line 1, zero magic or sci-fi, fresh relationship pair and hidden truth); and deliver **ONE winner** in the Bucket 9 format below. Idea level only, no full script. Stop after the card.
    - **Bucket 1 or Bucket 4 drawn or requested:** run steps 3–6 below and deliver ONE Concept Card.
@@ -64,15 +64,24 @@ All paths below are relative to the repository root.
 - **Hook shape & source:** Which of the 4 hook shapes + which bucket/code it came from
 - **Story potential:** One short line on what kinds of vibes it could carry (no plot, no villain, no twist locked in)
 
-## Output format (Bucket 5: Goopie winner brief)
-Use the 4-part brief exactly as `buckets/goopie/WORKFLOW.md` defines it (Topic, Why it won, Where it came from, How it progresses). See `buckets/goopie/replay/EXPECTED-BRIEF.md` for the recorded example.
-
-## Output format (Bucket 6: ultra-short topic — one winner)
+## Output format (Bucket 5: Goopie — one winner)
 
 ```markdown
-**<Anime Title> (Direct | Disguised):** "In this town / In this world, ..."
+- **Concept:** One crisp, plain-English concept sentence (or 1–2 sentences)
+- **Hidden tension:** One short line naming the human conflict or mystery inside it
+```
 
-1–2 short sentences of extra detail only if needed. Nothing else.
+Keep source URLs in your work notes unless asked. No process notes or progression steps. See `buckets/goopie/WORKFLOW.md`.
+
+## Output format (Bucket 6: Concept Brief — one winner)
+
+The output does not need to be an `"In this world, ..."` sentence.
+
+```markdown
+**<Anime Title> (Direct | Disguised)**
+- **World Concept & Rules:** The core visible world-building mechanic (1–2 sentences)
+- **Main Conflict:** The central tension/stakes that world naturally creates (1 sentence)
+- **Twists / Creative Storylines:** 1–2 standout twists or creative story angles unlocked by the world-building (never an Episode 1 plot recap)
 ```
 
 See `buckets/anime-recreations/WORKFLOW.md` for the full Bucket 6 rules and an example.
@@ -102,4 +111,4 @@ Use clear, simple language. **Plain-English / No Unexplained Jargon:** always tr
 
 Idea level only, no full script. See `buckets/grounded-ritual/WORKFLOW.md` for the 4 locked ingredients, the kill-switch filters, and the reference examples.
 
-End your response after the Concept Card (Buckets 1 and 4), the Goopie winner brief (Bucket 5), the ultra-short topic (Bucket 6), the story-only Viral IG breakdown (Bucket 8), or the Grounded Ritual card (Bucket 9). This workflow delivers opening concepts at the idea level only—no scripts (Bucket 8 delivers a story breakdown of a viral Reel, also with no script).
+End your response after the Concept Card (Buckets 1 and 4), the Concept and Hidden tension (Bucket 5), the Concept Brief (Bucket 6), the story-only Viral IG breakdown (Bucket 8), or the Grounded Ritual card (Bucket 9). This workflow delivers opening concepts at the idea level only—no scripts (Bucket 8 delivers a story breakdown of a viral Reel, also with no script).

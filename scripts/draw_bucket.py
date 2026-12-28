@@ -43,7 +43,7 @@ from pathlib import Path
 BUCKETS = {
     1: ("Anime world-concept subcategories", "data/taxonomy.md and data/topic-sources/"),
     4: ("Relatable contrasts & comedy", "underdog vs absurd crowd, absurd status ladders, everyday chores turned extreme"),
-    5: ("Goopie", "26-route public-source scan + 3-reviewer chatroom; workflow in buckets/goopie/START-HERE.md and buckets/goopie/WORKFLOW.md"),
+    5: ("Goopie", "5-source story miner + pass/fail story gates; workflow in buckets/goopie/START-HERE.md and buckets/goopie/WORKFLOW.md"),
     6: ("Anime Recreations", "real anime recreated as Roblox videos; bank in buckets/anime-recreations/anime-bank.md, workflow in buckets/anime-recreations/WORKFLOW.md"),
     8: ("Viral IG Story Breakdown", "the #1 unused viral Roblox 'In this world' Instagram Reel from the last 48h (>= 300K views), broken down story-only; workflow in buckets/viral-ig/WORKFLOW.md"),
     9: ("Grounded Ritual", "zero-magic, real-life two-person rituals and catchphrases with a goal inversion; workflow in buckets/grounded-ritual/WORKFLOW.md"),
@@ -142,12 +142,8 @@ def draw_across_categories(entries, k: int, rng: random.Random):
 def print_goopie_instructions() -> None:
     print("\nRun the dedicated Goopie bucket workflow:")
     print("  1. Read buckets/goopie/START-HERE.md first, then buckets/goopie/WORKFLOW.md.")
-    print("  2. Run the fresh 26-route public-source scan and the 3-reviewer chatroom")
-    print("     (or the manual / solo fallback described in START-HERE.md).")
-    print("  3. Deliver only the 4-part winner brief: Topic, Why it won,")
-    print("     Where it came from, How it progresses (idea level only).")
-    print("\nOptional offline check of the recorded Grocery Train run:")
-    print("  python3 buckets/goopie/replay/verify_replay.py")
+    print("  2. Run a fresh scan across all 5 story sources and apply the 7 Pass/Fail Story Gates.")
+    print("  3. Deliver only Concept and Hidden tension (idea level only).")
 
 
 def print_anime_recreation(count: int, rng: random.Random) -> None:
@@ -165,9 +161,10 @@ def print_anime_recreation(count: int, rng: random.Random) -> None:
     print("\nRun the Bucket 6 Anime Recreations workflow:")
     print("  1. Read buckets/anime-recreations/WORKFLOW.md.")
     print("  2. Optionally add a live trending pick from AniList or MyAnimeList if web access is available.")
-    print("  3. Apply the 1-Minute Roblox Filter and pick ONE anime.")
+    print("  3. Apply the Mute Test first, then the rest of the 1-Minute Roblox Filter, and pick ONE anime.")
     print("  4. Choose Direct Roblox Recreation or Disguised Roblox-ified, whichever fits that anime best.")
-    print("  5. Deliver ONE ultra-short topic (anime + style tag + opening line + 1-2 short sentences of detail if needed) and stop.")
+    print("  5. Deliver ONE Concept Brief (anime + style tag, World Concept & Rules, Main Conflict,")
+    print("     Twists / Creative Storylines) and stop. Never summarize Episode 1.")
 
 
 def print_viral_ig() -> None:
@@ -203,7 +200,7 @@ def main() -> None:
     forced = parser.add_mutually_exclusive_group()
     forced.add_argument("--anime", action="store_true", help="force Bucket 1 (anime world concepts) and draw codes")
     forced.add_argument("--comedy", action="store_true", help="force Bucket 4 (relatable contrasts & comedy)")
-    forced.add_argument("--goopie", action="store_true", help="force Bucket 5 (Goopie 26-route public-source workflow)")
+    forced.add_argument("--goopie", action="store_true", help="force Bucket 5 (Goopie 5-source story miner)")
     forced.add_argument("--anime-recreation", action="store_true", help="force Bucket 6 (Anime Recreations) and draw real anime")
     forced.add_argument("--viral-ig", action="store_true", help="force Bucket 8 (Viral IG Story Breakdown)")
     forced.add_argument("--grounded-ritual", action="store_true", help="force Bucket 9 (Grounded Ritual)")
