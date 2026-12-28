@@ -7,7 +7,8 @@ world concepts) is drawn, or if --anime is passed, it also draws 3 random
 subcategory codes from data/taxonomy.md and prints each code, name and
 one-line definition.
 If Bucket 4 (Relatable contrasts & comedy) is drawn, or if --comedy is passed,
-it asks for 12-15 opening lines filtered down to ONE Concept Card.
+it randomly draws ONE of the 5 comedy/contrast engines and points to
+buckets/relatable-contrasts/WORKFLOW.md, which delivers ONE Concept + Rules card.
 If Bucket 5 (Goopie) is drawn, or if --goopie is passed, it points to the
 dedicated Goopie workflow files in buckets/goopie/.
 If Bucket 6 (Anime Recreations) is drawn, or if --anime-recreation is passed,
@@ -23,7 +24,7 @@ points to the Bucket 9 workflow in buckets/grounded-ritual/WORKFLOW.md.
 Usage (from anywhere):
     python3 scripts/draw_bucket.py                     # random bucket from 1, 4, 5, 6, 8, 9
     python3 scripts/draw_bucket.py --anime             # force Bucket 1 and draw 3 codes
-    python3 scripts/draw_bucket.py --comedy            # force Bucket 4 (relatable contrasts & comedy)
+    python3 scripts/draw_bucket.py --comedy            # force Bucket 4 and draw 1 of its 5 comedy engines
     python3 scripts/draw_bucket.py --goopie            # force Bucket 5 (Goopie workflow)
     python3 scripts/draw_bucket.py --anime-recreation  # force Bucket 6 and draw 3 anime
     python3 scripts/draw_bucket.py --viral-ig          # force Bucket 8 (Viral IG Story Breakdown)
@@ -42,12 +43,22 @@ from pathlib import Path
 
 BUCKETS = {
     1: ("Anime world-concept subcategories", "data/taxonomy.md and data/topic-sources/"),
-    4: ("Relatable contrasts & comedy", "underdog vs absurd crowd, absurd status ladders, everyday chores turned extreme"),
+    4: ("Relatable contrasts & comedy", "5-engine rotation, Concept + Rules only; workflow in buckets/relatable-contrasts/WORKFLOW.md"),
     5: ("Goopie", "5-source story miner + pass/fail story gates; workflow in buckets/goopie/START-HERE.md and buckets/goopie/WORKFLOW.md"),
     6: ("Anime Recreations", "real anime recreated as Roblox videos; bank in buckets/anime-recreations/anime-bank.md, workflow in buckets/anime-recreations/WORKFLOW.md"),
     8: ("Viral IG Story Breakdown", "the #1 unused viral Roblox 'In this world' Instagram Reel from the last 48h (>= 300K views), broken down story-only; workflow in buckets/viral-ig/WORKFLOW.md"),
     9: ("Grounded Ritual", "zero-magic, real-life two-person rituals and catchphrases with a goal inversion; workflow in buckets/grounded-ritual/WORKFLOW.md"),
 }
+
+# Bucket 4 comedy/contrast engines, rotated so the same trick is never the whole bucket.
+COMEDY_ENGINES = [
+    ("Normal Job vs. Insane World", "an ordinary worker stuck dealing with absurd chaos"),
+    ("Ridiculous Everyday Rule / Cost", "a normal daily action triggers a hilarious physical consequence"),
+    ("Backwards Status", "the thing everyone normally wants is actually the worst thing to have"),
+    ("Inconvenient Power / Side Effect", "a cool ability ruined by one funny everyday catch"),
+    ("The System Loophole", "the FREE / unranked outsider (strictly 1 of 5 engines, never the whole bucket)"),
+]
+
 
 # Matches taxonomy rows like: | 5b | Forbidden places | Zones that ... | original |
 ROW = re.compile(r"^\|\s*(\d[a-z])\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|")
@@ -139,6 +150,24 @@ def draw_across_categories(entries, k: int, rng: random.Random):
     return picked
 
 
+def print_comedy(rng: random.Random) -> None:
+    workflow = repo_root() / "buckets" / "relatable-contrasts" / "WORKFLOW.md"
+    if not workflow.is_file():
+        sys.exit(f"Error: Bucket 4 workflow not found at {workflow}")
+    name, meaning = rng.choice(COMEDY_ENGINES)
+    print(f"\nDrawn comedy/contrast engine: {name}")
+    print(f"  {meaning[0].upper()}{meaning[1:]}.")
+    print("\nRun the Bucket 4 Relatable Contrasts & Comedy workflow: buckets/relatable-contrasts/WORKFLOW.md")
+    print("  1. Use the engine above, unless it is the same engine as the most recent Bucket 4 output;")
+    print("     then rotate to a different engine (never the same engine twice in a row).")
+    print("  2. Brainstorm 8-10 concepts strictly inside that engine. Kill anything that drifts into")
+    print("     another engine or clones a recent concept.")
+    print("  3. Filter: instant 1-second visual comedy in Roblox, dead-simple plain English,")
+    print("     and 2-3 clear rules that naturally generate funny conflict.")
+    print("  4. Deliver ONE winner as Concept + Rules only (no Opening line, How life works here,")
+    print("     Hook shape & source, or Story potential) and stop.")
+
+
 def print_goopie_instructions() -> None:
     print("\nRun the dedicated Goopie bucket workflow:")
     print("  1. Read buckets/goopie/START-HERE.md first, then buckets/goopie/WORKFLOW.md.")
@@ -176,7 +205,9 @@ def print_viral_ig() -> None:
     print("  2. On a cache miss, scan the seed accounts on Instagram (<= 48h, >= 300K views, unused, true Roblox story),")
     print("     cache the ranked results with manage_reels.py cache-set, and take the #1 Reel.")
     print("  3. Download it with buckets/viral-ig/fetch_reel.sh <REEL_URL>, watch it, and extract the story only.")
-    print("  4. Record it with manage_reels.py record, delete the temp folder, and deliver the 6-section story-only breakdown.")
+    print("  4. Record it with manage_reels.py record, delete the temp folder, and deliver the 4-section short-sentence story-only breakdown:")
+    print("       1. The Full Story (Step by Step), 2. Exact Rules & Mechanics, 3. Characters, 4. Key Beats.")
+    print("       One idea per sentence, max 12-15 words, and translate any jargon into plain English.")
     if tool.is_file():
         result = subprocess.run([sys.executable, str(tool), "status"], capture_output=True, text=True)
         if result.returncode == 0 and result.stdout.strip():
@@ -241,6 +272,8 @@ def main() -> None:
         print_viral_ig()
     elif bucket == 9:
         print_grounded_ritual()
+    elif bucket == 4:
+        print_comedy(rng)
     else:
         print("\nBrainstorm 12-15 opening lines from this bucket, then filter down to ONE Concept Card.")
 

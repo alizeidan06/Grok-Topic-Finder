@@ -9,10 +9,11 @@ It delivers **opening concepts only**, at the idea level. It does **not** write 
 **Roblox Topic Finder** ([skills/roblox-topic-finder/SKILL.md](skills/roblox-topic-finder/SKILL.md))
 Finds **one** striking opening concept. It draws an idea bucket at random from the 6 active buckets: **1, 4, 5, 6, 8 and 9** (the bucket numbers are kept as they are, not renumbered):
 
-- **Buckets 1 and 4:** it brainstorms 12–15 opening lines internally, filters them against the core rules, stress-tests the top 3, and returns a single **Concept Card**: the opening line, the catch, 3–5 "how life works here" glimpses, the hook shape, and story potential. No villain, twist, or plot is locked in, and the response ends after the Concept Card.
+- **Bucket 1:** it brainstorms 12–15 opening lines internally, filters them against the core rules, stress-tests the top 3, and returns a single **Concept Card**: the opening line, the catch, 3–5 "how life works here" glimpses, the hook shape, and story potential. No villain, twist, or plot is locked in, and the response ends after the Concept Card.
+- **Bucket 4 — Relatable contrasts & comedy:** it follows `buckets/relatable-contrasts/WORKFLOW.md` and rotates across 5 comedy/contrast engines (Normal Job vs. Insane World, Ridiculous Everyday Rule / Cost, Backwards Status, Inconvenient Power / Side Effect, and The System Loophole), never using the same engine twice in a row, so it stops cloning the "everyone has a visible rank/label, one kid has a blank label" trick. The draw script picks one engine, it brainstorms 8–10 concepts strictly inside that engine, filters for instant 1-second visual comedy, dead-simple plain English, and 2–3 clear rules, and returns one winner as **Concept + Rules** only.
 - **Bucket 5 — Goopie:** it runs a 5-source story miner across strange real history and lost jobs, folklore and local customs, weird documented true events, urban legends and folk horror, and viral human stories and confessions. Goopie and SensBlox are style inspiration only. Every candidate must pass all 7 Pass/Fail Story Gates, and any grind loop is killed. It returns only **Concept** and **Hidden tension** (idea level only).
 - **Bucket 6 — Anime Recreations:** it starts from an actual real anime and recreates its world as a Roblox video, based on the anime's world concept, main conflict, and the twists or creative storylines that world creates, never a summary of Episode 1. It draws 3 real anime from a 50-anime bank, applies the Mute Test first and then the rest of the 1-Minute Roblox Filter, picks one, and chooses **Direct Roblox Recreation** or **Disguised Roblox-ified**, whichever fits that anime best. It returns a **Concept Brief** (idea level only): the anime title with its Direct or Disguised tag, World Concept & Rules, Main Conflict, and Twists / Creative Storylines. Unlike Bucket 1, which borrows an abstract world concept and invents a new rule, Bucket 6 recreates a real anime.
-- **Bucket 8 — Viral IG Story Breakdown:** it finds the #1 most-viewed unused Roblox `"In this world"` Reel posted in the last 48 hours with at least 300,000 views (checking a 6-hour scan cache first, then the seed accounts in `buckets/viral-ig/seed_accounts.json`), downloads and watches the actual video, logs the Reel in `buckets/viral-ig/used_reels.json` so it is never repeated, and returns one clean, story-only breakdown in exactly 6 sections: Hook / Topic Rule, Underlying Substance, Characters & Roles, Conflict & Stakes, Retention Loops, and Story Blocks. It omits Source and Why It Went Viral, and includes no script-writing instructions, word counts, timestamps, or visual/production notes. **Plain-English / No Unexplained Jargon:** any niche terms, slang, or domain jargon from the video (for example, orchestra terms like "first chair" / "no chair" → "#1 ranked musician" / "completely unranked") are always translated into dead-simple plain English (or explained in 3–5 words on first mention) so nothing in the breakdown is ever confusing.
+- **Bucket 8 — Viral IG Story Breakdown:** it finds the #1 most-viewed unused Roblox `"In this world"` Reel posted in the last 48 hours with at least 300,000 views (checking a 6-hour scan cache first, then the seed accounts in `buckets/viral-ig/seed_accounts.json`), downloads and watches the actual video, logs the Reel in `buckets/viral-ig/used_reels.json` so it is never repeated, and returns one clean, story-only breakdown in exactly 4 short-sentence sections: The Full Story (Step by Step), Exact Rules & Mechanics, Characters, and Key Beats. Every sentence carries one idea and stays within 12–15 words, and the story is told as short numbered steps. It omits Source and Why It Went Viral, and includes no script-writing instructions, word counts, timestamps, or visual/production notes. **Plain-English / No Unexplained Jargon:** any niche terms, slang, or domain jargon from the video (for example, orchestra terms like "first chair" / "no chair" → "#1 ranked musician" / "no rank at all") are always translated into dead-simple plain English on first mention, and every *why* behind a rule or trick is spelled out, so nothing in the breakdown is ever confusing.
 - **Bucket 9 — Grounded Ritual:** it builds a zero-magic, zero-sci-fi, 100% real-world possible concept around a weird, stubborn, everyday two-person ritual or catchphrase between people who care about each other. It follows `buckets/grounded-ritual/WORKFLOW.md`: all 4 locked ingredients in one single chain (the ritual hook, a funny Act 1, a hidden human truth, and a goal inversion or mirror flip with a short closing echo), checked against the kill-switch filters. It returns one winner as a title plus a 4-part card: Hook, Comedy Act 1, The Inversion, and Closing Echo (idea level only). Unlike Buckets 1, 4, 5 and 6, it never opens with `"In this world..."`.
 
 ## Quick start
@@ -23,7 +24,7 @@ Finds **one** striking opening concept. It draws an idea bucket at random from t
    - Cursor: `.cursor/skills/`
    - Claude Code: `.claude/skills/`
    - Other agents: wherever your tool loads `SKILL.md` files.
-3. Ask for a topic, for example: *"Find me a Roblox topic idea."* The assistant runs the workflow and replies with one opening concept (a Concept Card for Buckets 1 and 4, Concept and Hidden tension for Bucket 5, a Concept Brief for Bucket 6, a story-only breakdown for Bucket 8, or a Grounded Ritual card for Bucket 9).
+3. Ask for a topic, for example: *"Find me a Roblox topic idea."* The assistant runs the workflow and replies with one opening concept (a Concept Card for Bucket 1, Concept + Rules for Bucket 4, Concept and Hidden tension for Bucket 5, a Concept Brief for Bucket 6, a story-only breakdown for Bucket 8, or a Grounded Ritual card for Bucket 9).
 
 ### In any chat LLM (ChatGPT, Claude, Grok, Gemini, etc.)
 1. Paste the contents of `skills/roblox-topic-finder/SKILL.md` into the chat, plus the reference files it points to (`data/taxonomy.md`, `data/viral-20-analysis.md`, files in `data/topic-sources/`, and `buckets/`) if you want the model to use them.
@@ -35,7 +36,7 @@ The workflow picks its idea source at random so ideas don't all come from the sa
 ```bash
 python3 scripts/draw_bucket.py                     # draws from Buckets 1, 4, 5, 6, 8, 9; Bucket 1 also draws 3 taxonomy codes, Bucket 6 draws 3 anime
 python3 scripts/draw_bucket.py --anime             # force Bucket 1 (anime world concepts) and draw 3 codes
-python3 scripts/draw_bucket.py --comedy            # force Bucket 4 (relatable contrasts & comedy)
+python3 scripts/draw_bucket.py --comedy            # force Bucket 4 and draw 1 of its 5 comedy engines
 python3 scripts/draw_bucket.py --goopie            # force Bucket 5 (Goopie workflow)
 python3 scripts/draw_bucket.py --anime-recreation  # force Bucket 6 (Anime Recreations) and draw 3 anime
 python3 scripts/draw_bucket.py --viral-ig          # force Bucket 8 (Viral IG Story Breakdown)
@@ -50,11 +51,27 @@ Requires Python 3.7+ and only the standard library. If you can't run scripts, ju
 | Bucket | Source | Output |
 | --- | --- | --- |
 | 1 — Anime world-concept subcategories | [data/taxonomy.md](data/taxonomy.md), [data/topic-sources/](data/topic-sources/) | Concept Card |
-| 4 — Relatable contrasts & comedy | Listed in the skill | Concept Card |
+| 4 — Relatable contrasts & comedy | [buckets/relatable-contrasts/](buckets/relatable-contrasts/) | Concept + Rules (5-engine rotation) |
 | 5 — Goopie | [buckets/goopie/](buckets/goopie/) | Concept + Hidden tension |
 | 6 — Anime Recreations | [buckets/anime-recreations/](buckets/anime-recreations/) | Concept Brief |
-| 8 — Viral IG Story Breakdown | [buckets/viral-ig/](buckets/viral-ig/) | Story-only breakdown of the top unused viral Roblox Instagram Reel (last 48h, 300K+ views) |
+| 8 — Viral IG Story Breakdown | [buckets/viral-ig/](buckets/viral-ig/) | 4-section short-sentence story-only breakdown of the top unused viral Roblox Instagram Reel (last 48h, 300K+ views) |
 | 9 — Grounded Ritual | [buckets/grounded-ritual/](buckets/grounded-ritual/) | Title + 4-part card (Hook, Comedy Act 1, The Inversion, Closing Echo) |
+
+### Bucket 4 — Relatable Contrasts & Comedy
+When Bucket 4 is drawn (`python3 scripts/draw_bucket.py --comedy` forces it), the script randomly draws ONE of the 5 comedy/contrast engines. The assistant then follows [buckets/relatable-contrasts/WORKFLOW.md](buckets/relatable-contrasts/WORKFLOW.md):
+
+1. Use the drawn engine, unless it is the same engine as the most recent Bucket 4 output; then rotate to a different one (never the same engine twice in a row).
+2. Brainstorm 8–10 concepts strictly inside that engine. Kill anything that drifts into another engine or clones a recent concept.
+3. Filter for instant 1-second visual comedy in Roblox, dead-simple plain English, and 2–3 clear rules that naturally generate funny conflict.
+4. Deliver ONE winner as **Concept + Rules** only. No Opening line, How life works here, Hook shape & source, or Story potential.
+
+```markdown
+- **Concept:** One crisp, plain-English concept sentence (no forced `"In this world"` opener required)
+- **Rules:**
+  - Rule 1 (one clear sentence)
+  - Rule 2 (one clear sentence)
+  - Rule 3 (optional; 2–3 rules total)
+```
 
 ### Bucket 5 — Goopie
 When Bucket 5 is drawn (`python3 scripts/draw_bucket.py --goopie` forces it), the assistant follows the Goopie workflow instead of the Concept Card steps:
@@ -94,7 +111,7 @@ When Bucket 8 is drawn (`python3 scripts/draw_bucket.py --viral-ig` forces it), 
 1. Check the 6-hour scan cache with `python3 buckets/viral-ig/manage_reels.py cache-next`.
 2. On a cache miss, scan the seed accounts on Instagram for unused Roblox `"In this world"` story Reels from the last 48 hours with at least 300,000 views, cache the ranked list with `manage_reels.py cache-set`, and take the #1 Reel. If none qualify: search Instagram for new accounts, then relax to 72 hours at 300K, then 48 hours at 150K, and flag the fallback.
 3. Download the winner with `buckets/viral-ig/fetch_reel.sh <REEL_URL>` (files over 40 MB are compressed to 480p), watch it, and extract the story only.
-4. Record the Reel with `manage_reels.py record ...` so it is never repeated, delete the temp folder, and deliver the 6-section story-only breakdown: Hook / Topic Rule, Underlying Substance, Characters & Roles, Conflict & Stakes, Retention Loops, and Story Blocks (Setup, Planted Details, Escalation, Turning Point, Peak & False Defeat, Payoff, Final Line). Omit Source and Why It Went Viral, and always translate any niche terms, slang, or domain jargon from the video into dead-simple plain English (or explain it in 3–5 words on first mention) so nothing in the breakdown is ever confusing.
+4. Record the Reel with `manage_reels.py record ...` so it is never repeated, delete the temp folder, and deliver the 4-section short-sentence story-only breakdown: **1. The Full Story (Step by Step)**, **2. Exact Rules & Mechanics**, **3. Characters**, and **4. Key Beats** (Planted details, False defeat, Final line). Use one idea per sentence, max 12–15 words per sentence, and no dense paragraphs. Omit Source and Why It Went Viral, always translate any niche terms, slang, or domain jargon from the video into dead-simple plain English on first mention, and spell out *why* each rule or trick works so nothing in the breakdown is ever confusing.
 
 Check the state with `python3 buckets/viral-ig/manage_reels.py status`.
 
@@ -117,6 +134,8 @@ Grok-Topic-Finder/
 ├── scripts/
 │   └── draw_bucket.py                        # random idea-bucket draw (1, 4, 5, 6, 8, 9)
 ├── buckets/
+│   ├── relatable-contrasts/                  # Bucket 4 — Relatable Contrasts & Comedy
+│   │   └── WORKFLOW.md                       # 5-engine rotation, filters, Concept + Rules format
 │   ├── goopie/                               # Bucket 5 — Goopie workflow
 │   │   ├── START-HERE.md                     # how to launch a Goopie run
 │   │   ├── WORKFLOW.md                       # 5-source story miner, pass/fail gates, output
@@ -130,7 +149,7 @@ Grok-Topic-Finder/
 │       ├── WORKFLOW.md                       # Mute Test, world transformation, Concept Brief format
 │       └── anime-bank.md                     # 50 real anime in 6 visible mechanic categories
 │   └── viral-ig/                             # Bucket 8 — Viral IG Story Breakdown
-│       ├── WORKFLOW.md                       # find the top viral unused Reel, watch it, story-only breakdown
+│       ├── WORKFLOW.md                       # find the top viral unused Reel, watch it, 4-section short-sentence breakdown
 │       ├── seed_accounts.json                # Instagram accounts to scan (starts with 6)
 │       ├── used_reels.json                   # Reels already delivered, never repeated
 │       ├── queue.json                        # 6-hour scan cache of ranked qualifying Reels
