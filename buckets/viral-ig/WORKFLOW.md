@@ -107,23 +107,26 @@ Send `final_path` to the video-analysis tool (`watchVideo`) with the locked prom
 
 ```text
 Watch this Roblox "In this world" story video in full, including the narration, dialogue and on-screen captions.
-Report ONLY the story details needed to complete the story. Use clear, simple language.
-Plain-English / No Unexplained Jargon: Always translate any niche terms, slang, or domain jargon from the video (for example, orchestra terms like "first chair" / "no chair" → "#1 ranked musician" / "completely unranked") into dead-simple plain English (or explain it in 3–5 words on first mention) so nothing in the breakdown is ever confusing.
+Report ONLY the story details needed to complete the story.
 
-Return these sections:
-1. Hook / Topic Rule: the world rule stated at the start (quote the opening line), and the immediate personal problem it creates for the main character.
-2. Underlying Substance: the core human or emotional truth underneath the story (for example being the outcast, a sacrifice that was misunderstood, love, loyalty).
-3. Characters & Roles: each character and their role in the story (hero, rival, trusted figure who turns out to be the villain, loyal friend, and so on).
-4. Conflict & Stakes: what the hero wants, what stands in the way, and what is lost if they fail.
-5. Retention Loops: the open questions the story raises that keep viewers watching, and when each one is answered.
-6. Story Blocks:
-   - Setup
-   - Planted Details (small lines or moments early on that matter later)
-   - Escalation
-   - Turning Point
-   - Peak / False Defeat (the moment the hero seems to have lost)
-   - Payoff (how the planted details pay off)
-   - Final Line (quote it)
+Clarity rules:
+- One idea per sentence. Max 12-15 words per sentence.
+- No dense paragraphs or run-on sentences. Tell the story as short, numbered steps, like texting a friend what happened in a movie.
+- Plain-English / No Unexplained Jargon: Always translate any niche terms, slang, or domain jargon from the video (for example, orchestra terms like "first chair" / "no chair" -> "#1 ranked musician" / "no rank at all") into dead-simple plain English on first mention.
+- Zero missing causal links: explicitly state WHY each rule or trick works, so someone who never saw the video gets 100% of the story on one read.
+- Never invent details that are not in the video.
+
+Return these 4 sections:
+1. The Full Story (Step by Step): numbered chronological steps, from the opening rule to the final payoff. One idea per step.
+2. Exact Rules & Mechanics:
+   - Mechanic / Rule: short plain-English explanation.
+   - Villain's / Conflict's trick: the exact cause-and-effect link (why it works).
+   - How the hero wins: the exact cause-and-effect link (why it works).
+3. Characters: each character and their role, in one short plain-English line.
+4. Key Beats:
+   - Planted details: small lines or moments early on that matter later.
+   - False defeat: the moment the hero seems to have lost (one short sentence).
+   - Final line: quote it exactly, and translate any jargon in brackets.
 
 Do NOT include: timestamps or time ranges, word counts, video length, script-writing instructions or advice on how to write or rewrite it, Roblox 3D visual, camera, animation, editing, music or production notes.
 ```
@@ -145,39 +148,37 @@ rm -rf <OUT_DIR>
 
 ## Stage 4: Locked output contract (what to send)
 
-Deliver **ONE** clean, simple, story-only breakdown message with exactly these 6 sections, in this order:
+Deliver **ONE** clean, story-only breakdown message with exactly these **4 sections**, in this order:
 
 ```markdown
-**1. Hook / Topic Rule**
-<the opening world rule and the immediate personal problem>
+**1. The Full Story (Step by Step)**
+1. Short one-idea sentence (max 12–15 words).
+2. Next beat...
+(Numbered chronological steps from opening rule to final payoff.)
 
-**2. Underlying Substance**
-<the core human/emotional truth>
+**2. Exact Rules & Mechanics**
+- **Mechanic / Rule:** Short plain-English explanation.
+- **Villain's / Conflict's trick:** Exact cause-and-effect link.
+- **How the hero wins:** Exact cause-and-effect link.
 
-**3. Characters & Roles**
-<each character and their role>
+**3. Characters**
+- **Name:** Short plain-English role.
 
-**4. Conflict & Stakes**
-<what the hero wants, what stands in the way, what is at stake>
-
-**5. Retention Loops**
-<the open questions that keep viewers watching and how they are answered>
-
-**6. Story Blocks**
-- **Setup:** ...
-- **Planted Details:** ...
-- **Escalation:** ...
-- **Turning Point:** ...
-- **Peak & False Defeat:** ...
-- **Payoff:** ...
-- **Final Line:** "..."
+**4. Key Beats**
+- **Planted details:** Short plain-English list.
+- **False defeat:** One short sentence.
+- **Final line:** Exact quote (translate any jargon in brackets if needed).
 ```
 
-Language rule for the delivered message:
+### Strict clarity & sentence rules
 
-- **Plain-English / No Unexplained Jargon:** Always translate any niche terms, slang, or domain jargon from the video (for example, orchestra terms like "first chair" / "no chair" → "#1 ranked musician" / "completely unranked") into dead-simple plain English (or explain it in 3–5 words on first mention) so nothing in the breakdown is ever confusing.
+- **One idea per sentence. Max 12–15 words per sentence.**
+- **No dense paragraphs or run-on sentences.** Tell the story as short, numbered steps, like texting a friend what happened in a movie.
+- **Plain-English / No Unexplained Jargon:** Always translate any niche terms, slang, or domain jargon from the video (for example, orchestra terms like "first chair" / "no chair" → "#1 ranked musician" / "no rank at all") into dead-simple plain English on first mention.
+- **Zero missing causal links:** Explicitly state *why* each rule or trick works, so someone who never saw the video gets 100% of the story on one read.
+- **100% story-only and accurate:** Never invent details that are not in the video.
 
-Strict negative constraints for the delivered message:
+### Strict negative constraints for the delivered message
 
 - NO Source section.
 - NO Why It Went Viral section.
@@ -186,4 +187,44 @@ Strict negative constraints for the delivered message:
 - NO timestamps or time ranges.
 - NO Roblox 3D visual, animation, camera, editing or production directions.
 
-Stop after section 6.
+### Clarity check before sending
+
+Read the breakdown as someone who never saw the video. If any sentence holds more than one idea, runs past about 15 words, uses an untranslated term, or skips a *why*, rewrite it shorter and clearer.
+
+Stop after section 4.
+
+---
+
+## Gold-standard reference example: "The Singer"
+
+This is the approved short-sentence rewrite. Match this level of clarity.
+
+**1. The Full Story (Step by Step)**
+1. In this town, whatever you sing turns into a real object. Sing a hammer, and a hammer appears in your hand.
+2. Musicians are ranked from best to worst. The #1 musician gets a mansion. The worst musician plays a tiny triangle.
+3. The narrator has no rank at all. Their job is just playing background piano behind every singer.
+4. Because of that job, the narrator knows every singer's song by heart. They know their sister Tess's song best, because Tess is #1 and sings in her sleep through their thin wall.
+5. A tiny, cute girl named Mimi shows up with a secret trick. If she beats you in a music duel and gets you to hum her catchy song, she steals your voice forever.
+6. Mimi steals the baker's voice, the milkman's voice, the choir's voices, and finally Tess's voice. Every stolen voice makes her stronger, until she summons a giant kitten.
+7. The narrator is the last musician left. They try to fight Mimi on the piano, but her catchy song tricks their own hand into playing along.
+8. Their own music turns against them and pins them under the piano.
+9. Trapped there, the narrator listens closely. Inside Mimi's singing, they can still hear all the stolen townspeople trapped inside.
+10. So the narrator stops fighting and just plays each person's piano intro.
+11. Singers always come in on cue when they hear their intro. One by one, every trapped voice starts singing on reflex and flies back out of Mimi.
+12. Finally, the narrator plays Tess's song. Tess and the whole town sing together behind the piano, summoning a giant golden bird that beats Mimi's kitten.
+13. Mimi loses every stolen voice and gets stuck playing the triangle. The town offers the narrator the #1 rank, and they say no—somebody has to play behind everyone else.
+
+**2. Exact Rules & Mechanics**
+- **Music makes objects real:** Whatever you sing or play physically appears.
+- **Mimi's trick:** Her song is super catchy. The second you hum her tune instead of yours, your voice transfers into her.
+- **How the narrator wins:** Singers react automatically to their piano intro. Playing each victim's intro pulls their trapped voice right out of Mimi.
+
+**3. Characters**
+- **Narrator:** Unranked background piano player who knows every song in town.
+- **Tess:** Narrator's sister and the #1 ranked singer.
+- **Mimi:** Cute villain who steals voices using a catchy song.
+
+**4. Key Beats**
+- **Planted details:** Narrator knows every intro; singers always follow the piano; Tess sings through the thin wall.
+- **False defeat:** Narrator's own hand plays Mimi's tune and traps them under the piano.
+- **Final line:** *"They offered me first chair [the #1 rank]. I said no. Somebody has to play behind them."*
